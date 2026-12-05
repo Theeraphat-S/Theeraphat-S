@@ -349,7 +349,7 @@ def build_stats_svg(data: dict) -> str:
 
     # Bottom Sync Status Strip
     sync_left = "AUTO-SYNCED VIA GITHUB ACTIONS"
-    sync_right = f'UPDATED {data["synced_at"]}'
+    sync_right = f'LAST CHANGE {data["synced_at"]}'
     parts.append(
         render_pixel_text(
             sync_left, 8, 83, PALETTE["text_dim"], scale=1, spacing=1, font="4x6"
