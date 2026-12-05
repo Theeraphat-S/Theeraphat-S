@@ -16,7 +16,7 @@
   <img src="assets/pixel-divider.svg" alt="" width="100%" />
 </div>
 
-## <img src="assets/pixel-icon-quests.svg" width="32" height="32" align="absmiddle" alt="" /> Quest Log — Flagship Production Projects
+## <img src="assets/pixel-icon-quests.svg" width="32" height="32" align="absmiddle" alt="" /> Quest log
 
 <img src="assets/pixel-pinto-card.svg" width="96" height="96" align="left" alt="Pinto App logo" />
 
@@ -42,21 +42,25 @@ Mobile healthcare screening application for 4 chronic Non-Communicable Diseases,
   <img src="assets/pixel-divider.svg" alt="" width="100%" />
 </div>
 
-## <img src="assets/pixel-icon-skills.svg" width="32" height="32" align="absmiddle" alt="" /> Skill Tree — Technical Arsenal
+## <img src="assets/pixel-icon-skills.svg" width="32" height="32" align="absmiddle" alt="" /> Skill tree
 
 <div align="center">
   <img src="assets/pixel-skill-tree.svg" alt="Core stack — Mobile client: Flutter (iOS and Android UI), Dart (app logic). Backend core: Go (microservices), Spring Boot (backend APIs). Cloud and data: Supabase (SQL and auth), Firebase (app services)." width="100%" />
 </div>
 
+<details>
+<summary>Full inventory: every language, framework and tool I have used</summary>
+<br/>
 <div align="center">
   <img src="assets/pixel-inventory.svg" alt="Full Inventory: Languages (Dart, TypeScript, JavaScript, Go, Java, Kotlin, Python, C++, C, C#, Ruby, Bash); Frontend &amp; Cross-Platform (Flutter, React, Vue, Tauri, WordPress, HTML, CSS); Backend, Cloud &amp; DB (Node.js, Spring, Firebase, Docker, Cloudflare, Azure, PostgreSQL, Supabase, MySQL, SQLite); Tools, Engines &amp; Creative (Git, GitHub, GitLab, Bitbucket, VS Code, Visual Studio, Android Studio, Eclipse, Postman, Swagger, CMake, Ubuntu, Windows, Unity, Godot, Roblox Studio, Figma, Photoshop, Premiere Pro, After Effects)" width="100%" />
 </div>
+</details>
 
 <div align="center">
   <img src="assets/pixel-divider.svg" alt="" width="100%" />
 </div>
 
-## <img src="assets/pixel-icon-stats.svg" width="32" height="32" align="absmiddle" alt="" /> Player Stats &amp; Repo Languages
+## <img src="assets/pixel-icon-stats.svg" width="32" height="32" align="absmiddle" alt="" /> Player stats
 
 <div align="center">
   <img src="assets/pixel-stats.svg" alt="GitHub stats for the past year: commits, contributions, pull requests, active days, and top languages by code size across owned repositories (auto-synced daily)" width="100%" />
@@ -66,14 +70,10 @@ Mobile healthcare screening application for 4 chronic Non-Communicable Diseases,
   <img src="assets/pixel-divider.svg" alt="" width="100%" />
 </div>
 
-## <img src="assets/pixel-icon-snake.svg" width="32" height="32" align="absmiddle" alt="" /> Contribution Snake
+## <img src="assets/pixel-icon-snake.svg" width="32" height="32" align="absmiddle" alt="" /> Contribution snake
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/github-snake.svg" />
-    <img alt="Animated GitHub contribution graph with a snake eating past-year contributions" src="assets/github-snake-dark.svg" width="100%" />
-  </picture>
+  <img alt="Animated GitHub contribution graph with a snake eating past-year contributions" src="assets/github-snake-dark.svg" width="100%" />
 </div>
 
 <div align="center">

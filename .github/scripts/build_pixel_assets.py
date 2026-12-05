@@ -53,14 +53,6 @@ def rect(x: int, y: int, w: int, h: int, fill: str, extra: str = "") -> str:
 # Hero banner
 # ---------------------------------------------------------------------------
 
-HERO_FACTS = [
-    # (label, label color, value) — keep these factual; they are what visitors read.
-    ("SHIPPED", P["emerald_hi"], "PINTO SUPER APP"),
-    ("BUILT", P["cyan"], "NCD SCREENING APP"),
-    ("STACK", P["gold_hi"], "FLUTTER / GO / SPRING"),
-]
-
-
 def build_hero() -> str:
     parts = [
         render_rpg_window(2, 2, 102, 88, fill="#0c1222"),
@@ -70,20 +62,15 @@ def build_hero() -> str:
         rect(225, 7, 46, 8, P["bg_slot"]),
         rect(228, 9, 3, 4, P["emerald"], 'class="blink"'),
         text("ONLINE", 235, 8, P["emerald_hi"], font="4x6"),
-        text("THEERAPHAT", 115, 18, P["text_hi"], scale=2, shadow=True),
-        text("SRIMONTHA", 115, 35, P["border_corner"], shadow=True),
-        text("// @THEERAPHAT-S", 173, 35, P["text_dim"]),
-        rect(115, 45, 156, 10, P["bg_slot"]),
-        rect(115, 45, 2, 10, P["cyan"]),
-        text("CLASS: MOBILE & SUPER-APP ENG", 120, 47, P["cyan"], font="4x6"),
+        # Name and role only: the facts below the banner are in the README text, and
+        # small 4x6 rows here shrink to ~5px on phones.
+        text("THEERAPHAT", 115, 25, P["text_hi"], scale=2, shadow=True),
+        text("SRIMONTHA", 115, 43, P["border_corner"], shadow=True),
+        text("// @THEERAPHAT-S", 173, 43, P["text_dim"]),
+        rect(115, 59, 156, 12, P["bg_slot"]),
+        rect(115, 59, 2, 12, P["cyan"]),
+        text("CLASS: MOBILE & SUPER-APP ENG", 120, 62, P["cyan"], font="4x6"),
     ]
-    for i, (label, color, value) in enumerate(HERO_FACTS):
-        y = 58 + i * 7
-        parts.append(rect(115, y + 1, 3, 3, color))
-        parts.append(text(label, 121, y, color, font="4x6"))
-        if 160 + text_width(value, font="4x6") > 271:
-            raise ValueError(f"hero fact too wide: {value}")
-        parts.append(text(value, 160, y, P["text_hi"], font="4x6"))
     prompt = "> READY TO BUILD NEXT QUEST"
     parts += [
         rect(115, 79, 156, 1, P["grid_line"]),
@@ -111,8 +98,8 @@ def build_hero() -> str:
     return wrap_svg(
         280, 92, 3,
         "Theeraphat Srimontha (Oven) — Mobile & Super-App Engineer",
-        "Pixel hero banner: a developer coding at night beside an RPG status panel listing "
-        "shipped work (Pinto super app, NCD screening app) and stack (Flutter, Go, Spring).",
+        "Pixel hero banner: a developer coding at night beside an RPG status panel with "
+        "the name Theeraphat Srimontha and the class Mobile & Super-App Engineer.",
         "\n  ".join(parts), styles,
     )
 
