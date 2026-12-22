@@ -18,25 +18,13 @@
 
 ## <img src="assets/pixel-icon-quests.svg" width="32" height="32" align="absmiddle" alt="" /> Quest log
 
-<img src="assets/pixel-pinto-card.svg" width="96" height="96" align="left" alt="Pinto App logo" />
+### <img src="assets/pixel-pinto-card.svg" width="96" height="96" align="left" alt="Pinto App logo" /> Pinto App — *Fakduai Digital Platform*
 
-### Pinto App — *Fakduai Digital Platform*
+Production on-demand super app connecting multi-service workflows, food ordering, and merchant platforms in a unified mobile ecosystem.<br/><a href="https://play.google.com/store/apps/details?id=com.pintoapp.superapp&pcampaignid=web_share"><img src="assets/btn-google-play.svg" alt="Get Pinto App on Google Play" width="188" height="36" /></a>&nbsp;<a href="https://apps.apple.com/th/app/pinto/id6754710078?l=th"><img src="assets/btn-app-store.svg" alt="Download Pinto App on the App Store" width="188" height="36" /></a>
 
-Production on-demand super app connecting multi-service workflows, food ordering, and merchant platforms in a unified mobile ecosystem.
+### <img src="assets/pixel-ncd-card.svg" width="96" height="96" align="left" alt="NCD Screening heart emblem" /> NCD Screening — *Clinical Risk Assessment*
 
-<a href="https://play.google.com/store/apps/details?id=com.pintoapp.superapp&pcampaignid=web_share"><img src="assets/btn-google-play.svg" alt="Get Pinto App on Google Play" width="188" height="30" /></a>&nbsp;<a href="https://apps.apple.com/th/app/pinto/id6754710078?l=th"><img src="assets/btn-app-store.svg" alt="Download Pinto App on the App Store" width="188" height="30" /></a>
-
-<br clear="left" />
-
-<img src="assets/pixel-ncd-card.svg" width="96" height="96" align="left" alt="NCD Screening heart emblem" />
-
-### NCD Screening — *Clinical Risk Assessment*
-
-Mobile healthcare screening application for 4 chronic Non-Communicable Diseases, featuring guided diagnosis flows and clinical record management.
-
-<a href="https://github.com/Theeraphat-S/Theeraphat-S/blob/main/SRS_%E0%B9%81%E0%B8%AD%E0%B8%9B%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B9%80%E0%B8%84%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9B%E0%B9%88%E0%B8%A7%E0%B8%A2%204%20%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%87.pdf"><img src="assets/btn-srs-pdf.svg" alt="View the NCD Screening software requirements specification (PDF, Thai)" width="188" height="30" /></a>
-
-<br clear="left" />
+Mobile healthcare screening application for 4 chronic Non-Communicable Diseases, featuring guided diagnosis flows and clinical record management.<br/><a href="https://github.com/Theeraphat-S/Theeraphat-S/blob/main/SRS_%E0%B9%81%E0%B8%AD%E0%B8%9B%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B9%80%E0%B8%84%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9B%E0%B9%88%E0%B8%A7%E0%B8%A2%204%20%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%87.pdf"><img src="assets/btn-srs-pdf.svg" alt="View the NCD Screening software requirements specification (PDF, Thai)" width="188" height="36" /></a>
 
 <div align="center">
   <img src="assets/pixel-divider.svg" alt="" width="100%" />

@@ -109,6 +109,23 @@ HERO_SCENE = """
 <path d="M78 16h6v1h-6zM77 17h1v1h-1zM79 17h1v1h-1zM82 17h1v1h-1zM84 17h1v1h-1zM77 18h3v1h-3zM82 18h3v1h-3zM77 19h1v1h-1zM79 19h1v1h-1z" fill="#e2e8f0" shape-rendering="crispEdges"/>
 <path d="M82 19h1v1h-1z" fill="#f43f5e" shape-rendering="crispEdges"/>
 <path d="M84 19h1v1h-1z" fill="#3fb950" shape-rendering="crispEdges"/>
+<g transform="translate(0,6)">
+<path d="M76 41h5v1h-5zM75 42h2v1h-2zM81 42h1v1h-1zM75 43h2v1h-2zM81 43h1v1h-1zM75 44h2v1h-2zM81 44h1v1h-1zM75 45h2v1h-2zM81 45h1v1h-1zM75 46h2v1h-2zM81 46h1v1h-1zM75 47h2v1h-2zM81 47h1v1h-1zM75 48h2v1h-2zM81 48h1v1h-1zM74 49h3v1h-3zM81 49h1v1h-1zM73 50h2v1h-2zM81 50h1v1h-1zM72 51h2v1h-2zM72 52h9v1h-9zM75 53h4v1h-4zM76 54h2v1h-2zM74 55h6v1h-6z" fill="#050811" shape-rendering="crispEdges"/>
+<path d="M77 42h4v1h-4zM77 43h4v1h-4zM77 44h4v1h-4zM77 45h4v1h-4zM77 46h1v1h-1zM80 46h1v1h-1zM77 47h4v1h-4zM77 48h4v1h-4zM77 49h4v1h-4zM75 50h6v1h-6zM74 51h7v1h-7z" fill="#1e293b" shape-rendering="crispEdges"/>
+<path d="M78 46h2v1h-2z" fill="#38bdf8" shape-rendering="crispEdges"/>
+<g class="dev-bob">
+<path d="M66 35h6v1h-6zM64 36h2v1h-2zM72 36h2v1h-2zM63 37h1v1h-1zM74 37h1v1h-1zM63 38h1v1h-1zM74 38h1v1h-1zM62 39h1v1h-1zM75 39h1v1h-1zM62 40h1v1h-1zM62 41h1v1h-1zM62 42h1v1h-1zM63 43h1v1h-1zM74 43h1v1h-1zM64 44h2v1h-2zM72 44h2v1h-2zM63 45h2v1h-2zM73 45h2v1h-2zM62 46h2v1h-2zM74 46h2v1h-2zM61 47h1v1h-1zM75 47h1v1h-1zM61 48h1v1h-1zM75 48h1v1h-1zM61 49h1v1h-1zM75 49h1v1h-1zM60 50h1v1h-1zM75 50h1v1h-1zM61 51h4v1h-4zM74 51h2v1h-2zM64 52h1v1h-1zM74 52h1v1h-1zM64 53h3v1h-3zM71 53h3v1h-3zM65 54h1v1h-1zM72 54h1v1h-1z" fill="#050811" shape-rendering="crispEdges"/>
+<path d="M66 36h6v1h-6zM64 37h10v1h-10zM64 38h3v1h-3zM70 38h4v1h-4zM63 39h3v1h-3zM72 39h3v1h-3zM63 40h2v1h-2zM74 40h1v1h-1zM63 41h1v1h-1zM74 41h1v1h-1zM63 42h1v1h-1zM74 42h1v1h-1z" fill="#1e263d" shape-rendering="crispEdges"/>
+<path d="M67 38h3v1h-3zM66 39h1v1h-1zM70 39h2v1h-2zM68 41h2v1h-2z" fill="#38bdf8" shape-rendering="crispEdges"/>
+<path d="M67 39h3v1h-3z" fill="#93c5fd" shape-rendering="crispEdges"/>
+<path d="M65 40h2v1h-2zM71 40h3v1h-3zM64 41h3v1h-3zM70 41h1v1h-1zM73 41h1v1h-1zM64 42h10v1h-10zM64 43h3v1h-3zM70 43h4v1h-4zM66 44h6v1h-6zM61 50h4v1h-4z" fill="#f2c6a0" shape-rendering="crispEdges"/>
+<path d="M67 40h4v1h-4zM67 41h1v1h-1zM71 41h2v1h-2z" fill="#7dd3fc" shape-rendering="crispEdges"/>
+<path d="M67 43h3v1h-3z" fill="#d49b72" shape-rendering="crispEdges"/>
+<path d="M65 45h8v1h-8zM64 46h10v1h-10zM62 47h4v1h-4zM68 47h7v1h-7zM62 48h3v1h-3zM68 48h7v1h-7zM62 49h13v1h-13zM65 50h10v1h-10zM65 51h9v1h-9zM65 52h9v1h-9z" fill="#1f6feb" shape-rendering="crispEdges"/>
+<path d="M66 47h2v1h-2zM65 48h3v1h-3z" fill="#58a6ff" shape-rendering="crispEdges"/>
+<path d="M67 53h4v1h-4zM66 54h6v1h-6z" fill="#162038" shape-rendering="crispEdges"/>
+</g>
+</g>
 <rect x="5" y="58" width="96" height="2" fill="#3a5282"/>
 <rect x="5" y="60" width="96" height="4" fill="#212e4d"/>
 <rect x="5" y="64" width="96" height="23" fill="#0a0f1d"/>
@@ -145,21 +162,6 @@ HERO_SCENE = """
 <path d="M52 57h4v1h-4z" fill="#cbd5e1" shape-rendering="crispEdges"/>
 <g class="steam-a"><rect x="53" y="48" width="1" height="2" fill="#93c5fd" opacity="0.7"/><rect x="55" y="46" width="1" height="2" fill="#cbd5e1" opacity="0.6"/></g>
 <g class="steam-b"><rect x="54" y="45" width="1" height="2" fill="#93c5fd" opacity="0.5"/></g>
-<path d="M76 41h5v1h-5zM75 42h2v1h-2zM81 42h1v1h-1zM75 43h2v1h-2zM81 43h1v1h-1zM75 44h2v1h-2zM81 44h1v1h-1zM75 45h2v1h-2zM81 45h1v1h-1zM75 46h2v1h-2zM81 46h1v1h-1zM75 47h2v1h-2zM81 47h1v1h-1zM75 48h2v1h-2zM81 48h1v1h-1zM74 49h3v1h-3zM81 49h1v1h-1zM73 50h2v1h-2zM81 50h1v1h-1zM72 51h2v1h-2zM72 52h9v1h-9zM75 53h4v1h-4zM76 54h2v1h-2zM74 55h6v1h-6z" fill="#050811" shape-rendering="crispEdges"/>
-<path d="M77 42h4v1h-4zM77 43h4v1h-4zM77 44h4v1h-4zM77 45h4v1h-4zM77 46h1v1h-1zM80 46h1v1h-1zM77 47h4v1h-4zM77 48h4v1h-4zM77 49h4v1h-4zM75 50h6v1h-6zM74 51h7v1h-7z" fill="#1e293b" shape-rendering="crispEdges"/>
-<path d="M78 46h2v1h-2z" fill="#38bdf8" shape-rendering="crispEdges"/>
-<g class="dev-bob">
-<path d="M66 35h6v1h-6zM64 36h2v1h-2zM72 36h2v1h-2zM63 37h1v1h-1zM74 37h1v1h-1zM63 38h1v1h-1zM74 38h1v1h-1zM62 39h1v1h-1zM75 39h1v1h-1zM62 40h1v1h-1zM62 41h1v1h-1zM62 42h1v1h-1zM63 43h1v1h-1zM74 43h1v1h-1zM64 44h2v1h-2zM72 44h2v1h-2zM63 45h2v1h-2zM73 45h2v1h-2zM62 46h2v1h-2zM74 46h2v1h-2zM61 47h1v1h-1zM75 47h1v1h-1zM61 48h1v1h-1zM75 48h1v1h-1zM61 49h1v1h-1zM75 49h1v1h-1zM60 50h1v1h-1zM75 50h1v1h-1zM61 51h4v1h-4zM74 51h2v1h-2zM64 52h1v1h-1zM74 52h1v1h-1zM64 53h3v1h-3zM71 53h3v1h-3zM65 54h1v1h-1zM72 54h1v1h-1z" fill="#050811" shape-rendering="crispEdges"/>
-<path d="M66 36h6v1h-6zM64 37h10v1h-10zM64 38h3v1h-3zM70 38h4v1h-4zM63 39h3v1h-3zM72 39h3v1h-3zM63 40h2v1h-2zM74 40h1v1h-1zM63 41h1v1h-1zM74 41h1v1h-1zM63 42h1v1h-1zM74 42h1v1h-1z" fill="#1e263d" shape-rendering="crispEdges"/>
-<path d="M67 38h3v1h-3zM66 39h1v1h-1zM70 39h2v1h-2zM68 41h2v1h-2z" fill="#38bdf8" shape-rendering="crispEdges"/>
-<path d="M67 39h3v1h-3z" fill="#93c5fd" shape-rendering="crispEdges"/>
-<path d="M65 40h2v1h-2zM71 40h3v1h-3zM64 41h3v1h-3zM70 41h1v1h-1zM73 41h1v1h-1zM64 42h10v1h-10zM64 43h3v1h-3zM70 43h4v1h-4zM66 44h6v1h-6zM61 50h4v1h-4z" fill="#f2c6a0" shape-rendering="crispEdges"/>
-<path d="M67 40h4v1h-4zM67 41h1v1h-1zM71 41h2v1h-2z" fill="#7dd3fc" shape-rendering="crispEdges"/>
-<path d="M67 43h3v1h-3z" fill="#d49b72" shape-rendering="crispEdges"/>
-<path d="M65 45h8v1h-8zM64 46h10v1h-10zM62 47h4v1h-4zM68 47h7v1h-7zM62 48h3v1h-3zM68 48h7v1h-7zM62 49h13v1h-13zM65 50h10v1h-10zM65 51h9v1h-9zM65 52h9v1h-9z" fill="#1f6feb" shape-rendering="crispEdges"/>
-<path d="M66 47h2v1h-2zM65 48h3v1h-3z" fill="#58a6ff" shape-rendering="crispEdges"/>
-<path d="M67 53h4v1h-4zM66 54h6v1h-6z" fill="#162038" shape-rendering="crispEdges"/>
-</g>
 <path d="M88 48h1v1h-1zM93 48h1v1h-1zM87 49h1v1h-1zM89 49h1v1h-1zM92 49h1v1h-1zM94 49h1v1h-1zM87 50h1v1h-1zM94 50h1v1h-1zM87 51h1v1h-1zM94 51h1v1h-1zM87 52h1v1h-1zM94 52h1v1h-1zM88 53h1v1h-1zM93 53h1v1h-1zM88 54h1v1h-1zM93 54h1v1h-1zM95 54h1v1h-1zM87 55h1v1h-1zM94 55h2v1h-2zM87 56h1v1h-1zM94 56h1v1h-1zM87 57h1v1h-1zM89 57h1v1h-1zM92 57h1v1h-1zM94 57h1v1h-1z" fill="#050811" shape-rendering="crispEdges"/>
 <path d="M88 49h1v1h-1zM93 49h1v1h-1zM88 50h6v1h-6zM88 51h1v1h-1zM90 51h2v1h-2zM93 51h1v1h-1zM88 52h2v1h-2zM91 52h3v1h-3zM89 53h4v1h-4zM89 54h4v1h-4zM88 55h6v1h-6zM88 56h6v1h-6zM88 57h1v1h-1zM93 57h1v1h-1z" fill="#334155" shape-rendering="crispEdges"/>
 <path d="M89 51h1v1h-1zM92 51h1v1h-1z" fill="#fcd34d" shape-rendering="crispEdges"/>

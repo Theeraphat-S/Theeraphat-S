@@ -64,18 +64,18 @@ def build_hero() -> str:
         text("ONLINE", 235, 8, P["emerald_hi"], font="4x6"),
         # Name and role only: the facts below the banner are in the README text, and
         # small 4x6 rows here shrink to ~5px on phones.
-        text("THEERAPHAT", 115, 25, P["text_hi"], scale=2, shadow=True),
-        text("SRIMONTHA", 115, 43, P["border_corner"], shadow=True),
-        text("// @THEERAPHAT-S", 173, 43, P["text_dim"]),
-        rect(115, 59, 156, 12, P["bg_slot"]),
-        rect(115, 59, 2, 12, P["cyan"]),
-        text("CLASS: MOBILE & SUPER-APP ENG", 120, 62, P["cyan"], font="4x6"),
+        text("THEERAPHAT", 115, 21, P["text_hi"], scale=2, shadow=True),
+        text("SRIMONTHA", 115, 39, P["border_corner"], shadow=True),
+        text("// @THEERAPHAT-S", 173, 39, P["text_dim"]),
+        rect(115, 54, 156, 12, P["bg_slot"]),
+        rect(115, 54, 2, 12, P["cyan"]),
+        text("CLASS: MOBILE & SUPER-APP ENG", 120, 57, P["cyan"], font="4x6"),
     ]
     prompt = "> READY TO BUILD NEXT QUEST"
     parts += [
-        rect(115, 79, 156, 1, P["grid_line"]),
-        text(prompt, 115, 81, P["text_hi"], font="4x6"),
-        rect(115 + text_width(prompt, font="4x6") + 3, 81, 3, 6, P["cyan"], 'class="blink"'),
+        rect(115, 73, 156, 1, P["grid_line"]),
+        text(prompt, 115, 77, P["text_hi"], font="4x6"),
+        rect(115 + text_width(prompt, font="4x6") + 3, 77, 3, 6, P["cyan"], 'class="blink"'),
     ]
     styles = BLINK_CSS + """
     @keyframes twinkleA { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
@@ -116,7 +116,7 @@ def build_footer() -> str:
         render_rpg_window(84, 8, 186, 34, fill=P["bg_inner"], hi=P["cyan"], with_rivets=False),
         text("SAVE POINT // LET'S BUILD", 92, 15, P["gold_hi"], shadow=True),
         text(line2, 92, 27, P["text_mid"], font="4x6"),
-        rect(92 + text_width(line2) + 3, 27, 3, 6, P["cyan"], 'class="blink"'),
+        rect(92 + text_width(line2, font="4x6") + 3, 27, 3, 6, P["cyan"], 'class="blink"'),
     ]
     styles = BLINK_CSS + """
     @keyframes floatGem { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
@@ -167,9 +167,12 @@ def build_icon(title: str, grid: list[str], palette: dict[str, str]) -> str:
 
 def build_button(
     label: str, title: str, glyph: list[str], glyph_pal: dict[str, str],
-    mid: str, hi: str, fill: str, width: int | None = None,
+    mid: str, hi: str, fill: str, width: int | None = None, top: int = 0,
 ) -> str:
-    """15px-tall pixel button; text is 4x6 with a 1px drop shadow and 6px side padding."""
+    """15px-tall pixel button; text is 4x6 with a 1px drop shadow and 6px side padding.
+
+    top adds transparent rows above the frame: GitHub strips margin attributes from README images.
+    """
     gw = len(glyph[0])
     tw = text_width(label, font="4x6")
     content = gw + 4 + tw
@@ -180,11 +183,11 @@ def build_button(
     gx = (w - content) // 2
     tx = gx + gw + 4
     parts = [
-        render_rpg_window(0, 0, w, 15, fill=fill, outer=DARK, hi=hi, mid=mid, with_rivets=False),
-        render_sprite(glyph, glyph_pal, gx, 4),
-        text(label, tx, 5, P["text_hi"], font="4x6", shadow=True),
+        render_rpg_window(0, top, w, 15, fill=fill, outer=DARK, hi=hi, mid=mid, with_rivets=False),
+        render_sprite(glyph, glyph_pal, gx, top + 4),
+        text(label, tx, top + 5, P["text_hi"], font="4x6", shadow=True),
     ]
-    return wrap_svg(w, 15, 2, title, f"Pixel button: {label}", "\n  ".join(parts))
+    return wrap_svg(w, 15 + top, 2, title, f"Pixel button: {label}", "\n  ".join(parts))
 
 
 # ---------------------------------------------------------------------------
@@ -237,7 +240,7 @@ CORE_STACK = [
 
 
 def build_skill_tree() -> str:
-    h = 86
+    h = 93
     parts = [
         render_rpg_window(2, 2, 276, h - 4),
         text("EQUIPPED CORE STACK", 10, 8, P["cyan"], shadow=True),
@@ -248,12 +251,12 @@ def build_skill_tree() -> str:
 
     for i, (title, glyph, gpal, accent, accent_dark, items) in enumerate(CORE_STACK):
         x = 9 + i * 89
-        parts.append(render_rpg_window(x, 22, 84, 56, fill=P["bg_inner"], hi=accent, mid=accent_dark, with_rivets=False))
+        parts.append(render_rpg_window(x, 22, 84, 63, fill=P["bg_inner"], hi=accent, mid=accent_dark, with_rivets=False))
         parts.append(render_sprite(glyph, gpal, x + 6, 28))
         parts.append(text(title, x + 6 + len(glyph[0]) + 3, 29, accent, font="4x6"))
         parts.append(rect(x + 6, 38, 72, 1, P["grid_line"]))
         for j, (tech, role) in enumerate(items):
-            y = 42 + j * 17
+            y = 43 + j * 20
             if text_width(tech) > 66 or text_width(role, font="4x6") > 66:
                 raise ValueError(f"skill tree text too wide: {tech} / {role}")
             parts.append(rect(x + 6, y + 2, 3, 3, accent))
@@ -359,11 +362,11 @@ def build_all() -> dict[str, str]:
         "pixel-icon-stats.svg": build_icon("Player Stats", art.ICON_STATS, art.ICON_STATS_PALETTE),
         "pixel-icon-snake.svg": build_icon("Contribution Snake", art.ICON_SNAKE, art.ICON_SNAKE_PALETTE),
         "btn-google-play.svg": build_button("GOOGLE PLAY", "Google Play", art.GLYPH_PLAY, art.GLYPH_PLAY_PALETTE,
-                                           P["emerald_dark"], P["emerald_hi"], "#112822", width=94),
+                                           P["emerald_dark"], P["emerald_hi"], "#112822", width=94, top=3),
         "btn-app-store.svg": build_button("APP STORE", "App Store", art.GLYPH_APPLE, art.GLYPH_APPLE_PALETTE,
-                                          P["blue_dark"], P["cyan"], "#111d36", width=94),
+                                          P["blue_dark"], P["cyan"], "#111d36", width=94, top=3),
         "btn-srs-pdf.svg": build_button("SRS DOC (PDF)", "SRS document (PDF)", art.GLYPH_DOC, art.GLYPH_DOC_PALETTE,
-                                        "#5e1b3c", P["rose_hi"], "#261325", width=94),
+                                        "#5e1b3c", P["rose_hi"], "#261325", width=94, top=3),
         "btn-email.svg": build_button("EMAIL: THEERAPHAT.SM@GMAIL.COM", "Email Theeraphat Srimontha",
                                       art.GLYPH_MAIL, art.GLYPH_MAIL_PALETTE, "#784f12", P["gold_hi"], P["bg_inner"]),
         "pixel-pinto-card.svg": build_pinto_card(),

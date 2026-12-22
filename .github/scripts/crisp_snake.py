@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 PANEL_BG = "#12182b"  # bg_panel in pixel_svg.py
+MARGIN = 6  # clear space around the frame, so it lines up with the other panels
 
 
 def crispify(svg: str) -> str:
@@ -29,7 +30,10 @@ def crispify(svg: str) -> str:
             f'<rect x="{x+i}" y="{y+i}" width="{w-2*i}" height="{h-2*i}" fill="{c}"/>'
             for i, c in [(0, "#050811"), (3, "#58a6ff"), (6, "#2b4570"), (9, "#050811"), (12, PANEL_BG)]
         ) + "</g>"
-        svg = re.sub(r"(<svg[^>]*>)", lambda m: m.group(1) + bg, svg, count=1)
+        m = MARGIN
+        root = (f'<svg shape-rendering="crispEdges" viewBox="{x-m} {y-m} {w+2*m} {h+2*m}" '
+                f'width="{w+2*m}" height="{h+2*m}" xmlns="http://www.w3.org/2000/svg">')
+        svg = re.sub(r"<svg[^>]*>", lambda _: root + bg, svg, count=1)
     return svg
 
 

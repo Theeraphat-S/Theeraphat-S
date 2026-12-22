@@ -19,7 +19,7 @@ PALETTE = {
     "grid_line": "#223052",
     "text_hi": "#f0f6fc",
     "text_mid": "#a9bbd8",
-    "text_dim": "#63779c",
+    "text_dim": "#7f93b8",
     "cyan": "#38bdf8",
     "blue": "#58a6ff",
     "blue_dark": "#1f6feb",
