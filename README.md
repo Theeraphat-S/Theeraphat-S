@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/hero-pixel-banner.svg" alt="Pixel art banner: Theeraphat Srimontha (Oven), Mobile &amp; Super-App Engineer. Shipped the Pinto super app and the NCD Screening app; stack Flutter, Go, Spring." width="100%" />
+<img src="assets/hero-pixel-banner.svg" alt="Pixel art banner: Theeraphat Srimontha (Oven), Mobile &amp; Super-App Engineer, beside a developer coding at night with a black cat on the desk." width="840" />
 
 # Theeraphat Srimontha (Oven)
 
-**Mobile &amp; Super-App Engineer** building scalable production super-apps, cross-platform Flutter experiences, and resilient Go &amp; Spring Boot backend microservices.
+**Mobile &amp; Super-App Engineer** building Flutter apps for iOS and Android, backed by Go and Spring Boot services.
 
 <a href="mailto:theeraphat.sm@gmail.com">
   <img src="assets/btn-email.svg" alt="Email Theeraphat Srimontha at theeraphat.sm@gmail.com" width="336" height="30" />
@@ -12,61 +12,45 @@
 
 </div>
 
-<div align="center">
-  <img src="assets/pixel-divider.svg" alt="" width="100%" />
-</div>
-
 ## <img src="assets/pixel-icon-quests.svg" width="32" height="32" align="absmiddle" alt="" /> Quest log
 
-### <img src="assets/pixel-pinto-card.svg" width="96" height="96" align="left" alt="Pinto App logo" /> Pinto App — *Fakduai Digital Platform*
+### <img src="assets/pixel-pinto-card.svg" width="96" height="96" align="left" alt="Pinto App logo" /> Pinto App — Fakduai Digital Platform
 
-Production on-demand super app connecting multi-service workflows, food ordering, and merchant platforms in a unified mobile ecosystem.<br/><a href="https://play.google.com/store/apps/details?id=com.pintoapp.superapp&pcampaignid=web_share"><img src="assets/btn-google-play.svg" alt="Get Pinto App on Google Play" width="188" height="36" /></a>&nbsp;<a href="https://apps.apple.com/th/app/pinto/id6754710078?l=th"><img src="assets/btn-app-store.svg" alt="Download Pinto App on the App Store" width="188" height="36" /></a>
+On-demand super app in production, with food ordering, merchant platforms and other services in one mobile app.<br/><a href="https://play.google.com/store/apps/details?id=com.pintoapp.superapp&pcampaignid=web_share"><img src="assets/btn-google-play.svg" alt="Get Pinto App on Google Play" width="188" height="36" /></a>&nbsp;<a href="https://apps.apple.com/th/app/pinto/id6754710078?l=th"><img src="assets/btn-app-store.svg" alt="Download Pinto App on the App Store" width="188" height="36" /></a>
 
-### <img src="assets/pixel-ncd-card.svg" width="96" height="96" align="left" alt="NCD Screening heart emblem" /> NCD Screening — *Clinical Risk Assessment*
+### <img src="assets/pixel-ncd-card.svg" width="96" height="96" align="left" alt="NCD Screening heart emblem" /> NCD Screening — clinical risk assessment
 
-Mobile healthcare screening application for 4 chronic Non-Communicable Diseases, featuring guided diagnosis flows and clinical record management.<br/><a href="https://github.com/Theeraphat-S/Theeraphat-S/blob/main/SRS_%E0%B9%81%E0%B8%AD%E0%B8%9B%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B9%80%E0%B8%84%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9B%E0%B9%88%E0%B8%A7%E0%B8%A2%204%20%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%87.pdf"><img src="assets/btn-srs-pdf.svg" alt="View the NCD Screening software requirements specification (PDF, Thai)" width="188" height="36" /></a>
-
-<div align="center">
-  <img src="assets/pixel-divider.svg" alt="" width="100%" />
-</div>
+Mobile app that screens patients for risk of 4 chronic non-communicable diseases, with guided diagnosis flows and clinical record management.<br/><a href="https://github.com/Theeraphat-S/Theeraphat-S/blob/main/SRS_%E0%B9%81%E0%B8%AD%E0%B8%9B%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B9%80%E0%B8%84%E0%B8%8A%E0%B8%B1%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%84%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9B%E0%B9%88%E0%B8%A7%E0%B8%A2%204%20%E0%B9%82%E0%B8%A3%E0%B8%84%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%87.pdf"><img src="assets/btn-srs-pdf.svg" alt="View the NCD Screening software requirements specification (PDF, Thai)" width="188" height="36" /></a>
 
 ## <img src="assets/pixel-icon-skills.svg" width="32" height="32" align="absmiddle" alt="" /> Skill tree
 
 <div align="center">
-  <img src="assets/pixel-skill-tree.svg" alt="Core stack — Mobile client: Flutter (iOS and Android UI), Dart (app logic). Backend core: Go (microservices), Spring Boot (backend APIs). Cloud and data: Supabase (SQL and auth), Firebase (app services)." width="100%" />
+  <img src="assets/pixel-skill-tree.svg" alt="Core stack — Mobile client: Flutter (iOS and Android UI), Dart (app logic). Backend core: Go (microservices), Spring Boot (backend APIs). Cloud and data: Supabase (SQL and auth), Firebase (app services)." width="840" />
 </div>
 
 <details>
 <summary>Full inventory: every language, framework and tool I have used</summary>
 <br/>
 <div align="center">
-  <img src="assets/pixel-inventory.svg" alt="Full Inventory: Languages (Dart, TypeScript, JavaScript, Go, Java, Kotlin, Python, C++, C, C#, Ruby, Bash); Frontend &amp; Cross-Platform (Flutter, React, Vue, Tauri, WordPress, HTML, CSS); Backend, Cloud &amp; DB (Node.js, Spring, Firebase, Docker, Cloudflare, Azure, PostgreSQL, Supabase, MySQL, SQLite); Tools, Engines &amp; Creative (Git, GitHub, GitLab, Bitbucket, VS Code, Visual Studio, Android Studio, Eclipse, Postman, Swagger, CMake, Ubuntu, Windows, Unity, Godot, Roblox Studio, Figma, Photoshop, Premiere Pro, After Effects)" width="100%" />
+  <img src="assets/pixel-inventory.svg" alt="Full Inventory: Languages (Dart, TypeScript, JavaScript, Go, Java, Kotlin, Python, C++, C, C#, Ruby, Bash); Frontend &amp; Cross-Platform (Flutter, React, Vue, Tauri, WordPress, HTML, CSS); Backend, Cloud &amp; DB (Node.js, Spring, Firebase, Docker, Cloudflare, Azure, PostgreSQL, Supabase, MySQL, SQLite); Tools, Engines &amp; Creative (Git, GitHub, GitLab, Bitbucket, VS Code, Visual Studio, Android Studio, Eclipse, Postman, Swagger, CMake, Ubuntu, Windows, Unity, Godot, Roblox Studio, Figma, Photoshop, Premiere Pro, After Effects)" width="840" />
 </div>
 </details>
-
-<div align="center">
-  <img src="assets/pixel-divider.svg" alt="" width="100%" />
-</div>
 
 ## <img src="assets/pixel-icon-stats.svg" width="32" height="32" align="absmiddle" alt="" /> Player stats
 
 <div align="center">
-  <img src="assets/pixel-stats.svg" alt="GitHub stats for the past year: commits, contributions, pull requests, active days, and top languages by code size across owned repositories (auto-synced daily)" width="100%" />
-</div>
-
-<div align="center">
-  <img src="assets/pixel-divider.svg" alt="" width="100%" />
+  <img src="assets/pixel-stats.svg" alt="GitHub stats for the past year: contributions, commits, pull requests and active days, plus top languages by code size across owned repositories (auto-synced daily)" width="840" />
 </div>
 
 ## <img src="assets/pixel-icon-snake.svg" width="32" height="32" align="absmiddle" alt="" /> Contribution snake
 
 <div align="center">
-  <img alt="Animated GitHub contribution graph with a snake eating past-year contributions" src="assets/github-snake-dark.svg" width="100%" />
+  <img alt="Animated GitHub contribution graph with a snake eating past-year contributions" src="assets/github-snake-dark.svg" width="840" />
 </div>
 
 <div align="center">
 
-<img src="assets/pixel-footer.svg" alt="Save point — thanks for visiting, say hello" width="100%" />
+<img src="assets/pixel-footer.svg" alt="Thanks for visiting, say hello by email. A black cat sleeps beside a campfire." width="840" />
 
 <br/>
 

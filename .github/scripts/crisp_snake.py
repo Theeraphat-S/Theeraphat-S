@@ -13,7 +13,8 @@ import re
 import sys
 from pathlib import Path
 
-PANEL_BG = "#12182b"  # bg_panel in pixel_svg.py
+from pixel_svg import PALETTE as P
+
 MARGIN = 6  # clear space around the frame, so it lines up with the other panels
 
 
@@ -28,7 +29,10 @@ def crispify(svg: str) -> str:
         bg = '<g id="panel-bg">' + "".join(
             # Beveled frame matching render_rpg_window in pixel_svg.py, at 3px per pixel.
             f'<rect x="{x+i}" y="{y+i}" width="{w-2*i}" height="{h-2*i}" fill="{c}"/>'
-            for i, c in [(0, "#050811"), (3, "#58a6ff"), (6, "#2b4570"), (9, "#050811"), (12, PANEL_BG)]
+            for i, c in [
+                (0, P["border_dark"]), (3, P["frame_hi"]), (6, P["frame_mid"]),
+                (9, P["border_dark"]), (12, P["bg_panel"]),
+            ]
         ) + "</g>"
         m = MARGIN
         root = (f'<svg shape-rendering="crispEdges" viewBox="{x-m} {y-m} {w+2*m} {h+2*m}" '

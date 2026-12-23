@@ -168,7 +168,7 @@ HERO_SCENE = """
 <path d="M90 52h1v1h-1z" fill="#fb7185" shape-rendering="crispEdges"/>
 """
 
-# Left half of the footer: city skyline, save crystal and campfire (280x50 grid).
+# Left half of the footer: city skyline and campfire (280x50 grid). FOOTER_CAT lies beside the fire.
 FOOTER_SCENE = """
 <rect x="7" y="25" width="7" height="15" fill="#111a33"/>
 <rect x="14" y="21" width="9" height="19" fill="#152142"/>
@@ -180,18 +180,11 @@ FOOTER_SCENE = """
 <rect x="59" y="26" width="1" height="1" fill="#38bdf8"/>
 <rect x="63" y="30" width="1" height="1" fill="#7ee787"/>
 <rect x="71" y="31" width="1" height="1" fill="#fcd34d"/>
-<rect class="tw-a" x="10" y="10" width="1" height="1" fill="#93c5fd"/>
-<rect class="tw-b" x="28" y="8" width="1" height="1" fill="#93c5fd"/>
-<rect class="tw-a" x="44" y="12" width="1" height="1" fill="#93c5fd"/>
-<rect class="tw-b" x="62" y="9" width="1" height="1" fill="#93c5fd"/>
-<rect class="tw-a" x="75" y="14" width="1" height="1" fill="#93c5fd"/>
-<g class="float-gem">
-<path d="M23 15h2v1h-2zM22 16h1v1h-1zM25 16h1v1h-1zM21 17h1v1h-1zM26 17h1v1h-1zM20 18h1v1h-1zM27 18h1v1h-1zM20 19h1v1h-1zM27 19h1v1h-1zM21 20h1v1h-1zM26 20h1v1h-1zM22 21h1v1h-1zM25 21h1v1h-1zM23 22h2v1h-2z" fill="#1f6feb" shape-rendering="crispEdges"/>
-<path d="M23 16h2v1h-2zM22 17h1v1h-1zM25 17h1v1h-1zM21 18h2v1h-2zM25 18h2v1h-2z" fill="#f0f6fc" shape-rendering="crispEdges"/>
-<path d="M23 17h2v1h-2zM23 18h2v1h-2zM21 19h6v1h-6zM22 20h4v1h-4zM23 21h2v1h-2z" fill="#38bdf8" shape-rendering="crispEdges"/>
-</g>
-<rect x="16" y="31" width="16" height="3" fill="#2b4570"/>
-<rect x="18" y="34" width="12" height="5" fill="#18213a"/>
+<rect x="10" y="10" width="1" height="1" fill="#93c5fd"/>
+<rect x="28" y="8" width="1" height="1" fill="#93c5fd"/>
+<rect x="44" y="12" width="1" height="1" fill="#93c5fd"/>
+<rect x="62" y="9" width="1" height="1" fill="#93c5fd"/>
+<rect x="75" y="14" width="1" height="1" fill="#93c5fd"/>
 <rect x="7" y="39" width="72" height="6" fill="#12182b"/>
 <rect x="7" y="39" width="72" height="1" fill="#38bdf8" opacity="0.6"/>
 <g class="fire">
@@ -203,8 +196,21 @@ FOOTER_SCENE = """
 </g>
 <rect x="69" y="24" width="1" height="15" fill="#475569"/>
 <rect x="66" y="24" width="4" height="1" fill="#475569"/>
-<rect class="fire" x="65" y="25" width="3" height="3" fill="#fcd34d"/>
+<rect x="65" y="25" width="3" height="3" fill="#fcd34d"/>
 """
+
+FOOTER_CAT_PALETTE = {"B": "#334155", "H": "#475569", "K": "#0b1121", "R": "#b45309", "P": "#fb7185"}
+FOOTER_CAT = [  # the hero's cat, curled up asleep and lit by the fire on its right
+    "...........H.....H..",
+    "...........HH...HR..",
+    "...BBBBBBBKHHHHHHR..",
+    "..BBBBBBBBKHHHHHHHR.",
+    ".BBBBBBBBBKHKKHKKHR.",
+    ".BBBBBBBBBKHHHPHHHR.",
+    "BBBBBBBBBBBKHHHHHR..",
+    "BBBHHHHHHHBBKKKKK...",
+    ".HHHHHHHHHHHHHHH....",
+]
 
 # ---------------------------------------------------------------------------
 # 16x16 section heading icons (rendered at 2x = 32px in the README).

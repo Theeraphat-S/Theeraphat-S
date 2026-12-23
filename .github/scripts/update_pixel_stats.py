@@ -32,7 +32,6 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
-      restrictedContributionsCount
       totalPullRequestContributions
       contributionCalendar {
         totalContributions
@@ -43,9 +42,6 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
           }
         }
       }
-    }
-    pullRequests(states: [OPEN, CLOSED, MERGED]) {
-      totalCount
     }
     repositories(
       first: 100
@@ -59,7 +55,6 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
             size
             node {
               name
-              color
             }
           }
         }
@@ -100,11 +95,11 @@ DEFAULT_SEED_DATA = {
     "prs": 53,
     "active_days": 58,
     "languages": [
-        {"name": "Dart", "pct": 39.42, "color": "#00B4AB"},
-        {"name": "TypeScript", "pct": 22.51, "color": "#3178c6"},
-        {"name": "JavaScript", "pct": 17.13, "color": "#f1e05a"},
-        {"name": "GDScript", "pct": 8.94, "color": "#355570"},
-        {"name": "Python", "pct": 7.56, "color": "#3572A5"},
+        {"name": "Dart", "pct": 39.42},
+        {"name": "TypeScript", "pct": 22.51},
+        {"name": "JavaScript", "pct": 17.13},
+        {"name": "GDScript", "pct": 8.94},
+        {"name": "Python", "pct": 7.56},
     ],
     "synced_at": "2026-11-28",
 }
@@ -160,31 +155,21 @@ def fetch_github_stats(username: str, token: str) -> dict:
     days = [day for week in cal["weeks"] for day in week["contributionDays"]]
     active_days = count_active_days(days)
 
-    lang_totals: dict[str, dict] = {}
+    lang_totals: dict[str, int] = {}
     for repo in user["repositories"]["nodes"]:
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
-            color = edge["node"]["color"] or PALETTE["cyan"]
-            size = edge["size"]
-            if name not in lang_totals:
-                lang_totals[name] = {"size": 0, "color": color}
-            lang_totals[name]["size"] += size
+            lang_totals[name] = lang_totals.get(name, 0) + edge["size"]
 
-    total_bytes = sum(item["size"] for item in lang_totals.values()) or 1
-    sorted_langs = sorted(
-        lang_totals.items(), key=lambda kv: kv[1]["size"], reverse=True
-    )[:5]
+    total_bytes = sum(lang_totals.values()) or 1
+    sorted_langs = sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True)[:5]
     languages = [
-        {
-            "name": name,
-            "pct": round(item["size"] * 100.0 / total_bytes, 2),
-            "color": item["color"],
-        }
-        for name, item in sorted_langs
+        {"name": name, "pct": round(size * 100.0 / total_bytes, 2)}
+        for name, size in sorted_langs
     ]
 
-    commits = cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
-    prs = user["pullRequests"]["totalCount"]
+    commits = cc["totalCommitContributions"]
+    prs = cc["totalPullRequestContributions"]
     contributions = cal["totalContributions"]
 
     return {
@@ -198,12 +183,12 @@ def fetch_github_stats(username: str, token: str) -> dict:
 
 
 def build_stats_svg(data: dict) -> str:
-    """Render the 16-bit Cyber-Midnight RPG stats card SVG."""
+    """Render the past-year stats and repo languages card SVG."""
     w, h = 280, 95
     parts: list[str] = [
-        # Left RPG Window: Adventurer Record
+        # Left window: past-year activity
         render_rpg_window(2, 2, 132, 75),
-        # Right RPG Window: Language Mastery
+        # Right window: repo languages
         render_rpg_window(138, 2, 140, 75),
         # Bottom Sync Bar
         render_rpg_window(2, 79, 276, 14, fill=PALETTE["bg_deep"], with_rivets=False),
@@ -211,22 +196,20 @@ def build_stats_svg(data: dict) -> str:
 
     # Left Header + Trophy Sprite
     parts.append(
-        '<g class="bob">\n  '
-        + render_sprite(
+        render_sprite(
             TROPHY_SPRITE,
             {"Y": PALETTE["gold"], "G": PALETTE["gold_hi"]},
             x=9,
             y=8,
             scale=1,
         )
-        + "\n  </g>"
     )
     parts.append(
         render_pixel_text(
-            "ADVENTURER RECORD",
+            "PAST YEAR",
             24,
             10,
-            PALETTE["gold_hi"],
+            PALETTE["text_hi"],
             scale=1,
             spacing=1,
             font="5x7",
@@ -238,18 +221,21 @@ def build_stats_svg(data: dict) -> str:
     )
 
     stat_rows = [
-        ("COMMITS (1Y)", str(data["commits"]), PALETTE["cyan"]),
-        ("CONTRIBUTIONS", str(data["contributions"]), PALETTE["emerald_hi"]),
-        ("PULL REQUESTS", str(data["prs"]), PALETTE["blue"]),
-        ("ACTIVE DAYS (1Y)", str(data["active_days"]), PALETTE["gold_hi"]),
+        ("CONTRIBUTIONS", str(data["contributions"])),
+        ("COMMITS", str(data["commits"])),
+        ("PULL REQUESTS", str(data["prs"])),
+        ("ACTIVE DAYS", str(data["active_days"])),
     ]
-    for idx, (label, val, val_color) in enumerate(stat_rows):
+    for idx, (label, val) in enumerate(stat_rows):
+        # One accent: the total leads, the rest stay neutral.
+        val_color = PALETTE["cyan"] if idx == 0 else PALETTE["text_hi"]
+        mark_color = PALETTE["cyan"] if idx == 0 else PALETTE["frame_corner"]
         ry = 25 + idx * 12
         parts.append(
             f'<rect x="9" y="{ry}" width="118" height="10" fill="{PALETTE["bg_slot"]}"/>'
         )
         parts.append(
-            f'<rect x="9" y="{ry}" width="2" height="10" fill="{val_color}"/>'
+            f'<rect x="9" y="{ry}" width="2" height="10" fill="{mark_color}"/>'
         )
         parts.append(
             render_pixel_text(
@@ -272,8 +258,7 @@ def build_stats_svg(data: dict) -> str:
 
     # Right Header + Crystal Sprite
     parts.append(
-        '<g class="pulse">\n  '
-        + render_sprite(
+        render_sprite(
             CRYSTAL_SPRITE,
             {
                 "C": PALETTE["blue_dark"],
@@ -285,14 +270,13 @@ def build_stats_svg(data: dict) -> str:
             y=9,
             scale=1,
         )
-        + "\n  </g>"
     )
     parts.append(
         render_pixel_text(
             "REPO LANGUAGES",
             158,
             10,
-            PALETTE["cyan"],
+            PALETTE["text_hi"],
             scale=1,
             spacing=1,
             font="5x7",
@@ -304,34 +288,28 @@ def build_stats_svg(data: dict) -> str:
     )
 
     langs = data.get("languages", [])[:5]
-    max_pct = max((float(item["pct"]) for item in langs), default=100.0) or 100.0
     for idx, lang in enumerate(langs):
         ly = 24 + idx * 10
-        color = lang.get("color") or PALETTE["cyan"]
-        if color.lower() in {"#355570", "#000000", "#111111"}:
-            color = "#60a5fa"
         name = str(lang["name"])[:10]
         pct = float(lang["pct"])
         pct_text = f"{pct:.1f}%"
 
-        # Color square icon
-        parts.append(f'<rect x="145" y="{ly+2}" width="4" height="4" fill="{color}"/>')
         parts.append(
             render_pixel_text(
-                name, 152, ly + 1, PALETTE["text_hi"], scale=1, spacing=1, font="4x6"
+                name, 145, ly + 1, PALETTE["text_hi"], scale=1, spacing=1, font="4x6"
             )
         )
-        # Pixel progress bar
+        # Bar length is the real share of all code, so 40% fills 40% of the track.
         parts.append(
             render_pixel_bar(
-                206,
+                200,
                 ly + 1,
-                39,
+                45,
                 6,
-                ratio=pct / max_pct,
-                fill=color,
-                hi=PALETTE["text_hi"],
-                segmented=True,
+                ratio=pct / 100,
+                fill=PALETTE["cyan"] if idx == 0 else PALETTE["frame_corner"],
+                hi=PALETTE["border_corner"] if idx == 0 else PALETTE["text_dim"],
+                segmented=False,
             )
         )
         pw = text_width(pct_text, scale=1, spacing=1, font="4x6")
@@ -361,27 +339,12 @@ def build_stats_svg(data: dict) -> str:
             sync_right,
             272 - rw,
             83,
-            PALETTE["emerald_hi"],
+            PALETTE["text_mid"],
             scale=1,
             spacing=1,
             font="4x6",
         )
     )
-
-    styles = """
-    @keyframes bob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-1px); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.72; }
-    }
-    .bob { animation: bob 2.4s steps(2, end) infinite; }
-    .pulse { animation: pulse 2s steps(2, end) infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .bob, .pulse { animation: none; }
-    }"""
 
     return wrap_svg(
         w,
@@ -390,7 +353,6 @@ def build_stats_svg(data: dict) -> str:
         title="Theeraphat-S GitHub Player Stats",
         desc="Auto-updated GitHub commits, contributions, pull requests, active days, and top languages by code size across owned repositories.",
         body="\n  ".join(parts),
-        styles=styles,
     )
 
 

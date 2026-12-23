@@ -30,13 +30,6 @@ from pixel_svg import (
 P = PALETTE
 DARK = P["border_dark"]
 
-BLINK_CSS = """
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.15; }
-    }"""
-
-
 def text(s: str, x: int, y: int, color: str, font: str = "5x7", scale: int = 1, shadow: bool = False) -> str:
     return render_pixel_text(
         s, x, y, color, scale=scale, spacing=1, font=font,
@@ -54,30 +47,24 @@ def rect(x: int, y: int, w: int, h: int, fill: str, extra: str = "") -> str:
 # ---------------------------------------------------------------------------
 
 def build_hero() -> str:
+    bright = {"hi": P["border_hi"], "mid": P["border_mid"], "corner": P["border_corner"]}
+    handle = "@THEERAPHAT-S"
     parts = [
-        render_rpg_window(2, 2, 102, 88, fill="#0c1222"),
-        render_rpg_window(108, 2, 170, 88),
+        render_rpg_window(2, 2, 102, 88, fill="#0c1222", **bright),
+        render_rpg_window(108, 2, 170, 88, **bright),
         art.HERO_SCENE,
-        text("PLAYER // OVEN", 115, 8, P["gold_hi"], font="4x6"),
-        rect(225, 7, 46, 8, P["bg_slot"]),
-        rect(228, 9, 3, 4, P["emerald"], 'class="blink"'),
-        text("ONLINE", 235, 8, P["emerald_hi"], font="4x6"),
+        text("OVEN", 115, 12, P["gold_hi"], font="4x6"),
+        text(handle, 271 - text_width(handle, font="4x6"), 12, P["text_dim"], font="4x6"),
         # Name and role only: the facts below the banner are in the README text, and
         # small 4x6 rows here shrink to ~5px on phones.
-        text("THEERAPHAT", 115, 21, P["text_hi"], scale=2, shadow=True),
-        text("SRIMONTHA", 115, 39, P["border_corner"], shadow=True),
-        text("// @THEERAPHAT-S", 173, 39, P["text_dim"]),
-        rect(115, 54, 156, 12, P["bg_slot"]),
-        rect(115, 54, 2, 12, P["cyan"]),
-        text("CLASS: MOBILE & SUPER-APP ENG", 120, 57, P["cyan"], font="4x6"),
+        text("THEERAPHAT", 115, 25, P["text_hi"], scale=2, shadow=True),
+        text("SRIMONTHA", 115, 43, P["text_hi"], scale=2, shadow=True),
+        rect(115, 67, 156, 12, P["bg_slot"]),
+        rect(115, 67, 2, 12, P["cyan"]),
+        text("MOBILE & SUPER-APP ENGINEER", 121, 70, P["cyan"], font="4x6"),
     ]
-    prompt = "> READY TO BUILD NEXT QUEST"
-    parts += [
-        rect(115, 73, 156, 1, P["grid_line"]),
-        text(prompt, 115, 77, P["text_hi"], font="4x6"),
-        rect(115 + text_width(prompt, font="4x6") + 3, 77, 3, 6, P["cyan"], 'class="blink"'),
-    ]
-    styles = BLINK_CSS + """
+    styles = """
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
     @keyframes twinkleA { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
     @keyframes twinkleB { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
     @keyframes steamRise {
@@ -85,72 +72,46 @@ def build_hero() -> str:
       50% { transform: translateY(-2px); opacity: 0.25; }
     }
     @keyframes devBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(1px); } }
-    .cursor, .blink, .beacon { animation: blink 1.1s steps(1, end) infinite; }
+    .cursor, .beacon { animation: blink 1.1s steps(1, end) infinite; }
     .twinkle-a, .pulse-cyan { animation: twinkleA 2.6s steps(2, end) infinite; }
     .twinkle-b, .pulse-green { animation: twinkleB 3.1s steps(2, end) infinite; }
     .steam-a { animation: steamRise 2.2s steps(2, end) infinite; }
     .steam-b { animation: steamRise 2.2s steps(2, end) infinite 1.1s; }
     .dev-bob { animation: devBob 1.8s steps(1, end) infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .cursor, .blink, .beacon, .twinkle-a, .twinkle-b, .pulse-cyan, .pulse-green,
+      .cursor, .beacon, .twinkle-a, .twinkle-b, .pulse-cyan, .pulse-green,
       .steam-a, .steam-b, .dev-bob { animation: none; }
     }"""
     return wrap_svg(
         280, 92, 3,
         "Theeraphat Srimontha (Oven) — Mobile & Super-App Engineer",
-        "Pixel hero banner: a developer coding at night beside an RPG status panel with "
-        "the name Theeraphat Srimontha and the class Mobile & Super-App Engineer.",
+        "Pixel hero banner: a developer coding at night beside a panel with "
+        "the name Theeraphat Srimontha and the role Mobile & Super-App Engineer.",
         "\n  ".join(parts), styles,
     )
 
 
 # ---------------------------------------------------------------------------
-# Footer and divider
+# Footer
 # ---------------------------------------------------------------------------
 
 def build_footer() -> str:
-    line2 = "THANKS FOR VISITING - SAY HELLO"
     parts = [
         render_rpg_window(2, 2, 276, 46, fill="#0b1121"),
         art.FOOTER_SCENE,
-        render_rpg_window(84, 8, 186, 34, fill=P["bg_inner"], hi=P["cyan"], with_rivets=False),
-        text("SAVE POINT // LET'S BUILD", 92, 15, P["gold_hi"], shadow=True),
-        text(line2, 92, 27, P["text_mid"], font="4x6"),
-        rect(92 + text_width(line2, font="4x6") + 3, 27, 3, 6, P["cyan"], 'class="blink"'),
+        render_sprite(art.FOOTER_CAT, art.FOOTER_CAT_PALETTE, 26, 30),
+        text("THANKS FOR VISITING", 92, 16, P["text_hi"], shadow=True),
+        text("SAY HELLO BY EMAIL", 92, 28, P["text_mid"], font="4x6"),
     ]
-    styles = BLINK_CSS + """
-    @keyframes floatGem { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+    styles = """
     @keyframes fireGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
-    .float-gem { animation: floatGem 2.4s steps(2, end) infinite; }
-    .fire, .tw-a { animation: fireGlow 1.6s steps(2, end) infinite; }
-    .tw-b { animation: fireGlow 2.3s steps(2, end) infinite 0.7s; }
-    .blink { animation: blink 1.1s steps(1, end) infinite; }
-    @media (prefers-reduced-motion: reduce) {
-      .float-gem, .fire, .tw-a, .tw-b, .blink { animation: none; }
-    }"""
+    .fire { animation: fireGlow 1.6s steps(2, end) infinite; }
+    @media (prefers-reduced-motion: reduce) { .fire { animation: none; } }"""
     return wrap_svg(
-        280, 50, 3, "Save Point — thanks for visiting",
-        "Pixel save-point banner: thanks for visiting, say hello.",
+        280, 50, 3, "Thanks for visiting",
+        "Pixel night scene: a black cat asleep beside a campfire. Thanks for visiting, say hello by email.",
         "\n  ".join(parts), styles,
     )
-
-
-def build_divider() -> str:
-    gem_outer = ["...A...", "..A.A..", ".A...A.", "A.....A", ".A...A.", "..A.A..", "...A..."]
-    gem_inner = [".......", "...B...", "..B.B..", ".BB.BB.", "..B.B..", "...B...", "......."]
-    gem_core = [".......", ".......", "...C...", "...C...", "...C...", ".......", "......."]
-    parts = [
-        rect(6, 3, 122, 1, P["grid_line"]),
-        rect(152, 3, 122, 1, P["grid_line"]),
-        rect(24, 3, 84, 1, P["border_mid"]),
-        rect(172, 3, 84, 1, P["border_mid"]),
-        rect(116, 3, 12, 1, P["blue"]),
-        rect(152, 3, 12, 1, P["blue"]),
-        render_sprite(gem_outer, {"A": P["blue"]}, 136, 0),
-        render_sprite(gem_inner, {"B": P["cyan"]}, 136, 0),
-        render_sprite(gem_core, {"C": P["text_hi"]}, 136, 0),
-    ]
-    return wrap_svg(280, 7, 3, "Section divider", "Pixel section divider with a crystal.", "\n  ".join(parts))
 
 
 # ---------------------------------------------------------------------------
@@ -229,12 +190,12 @@ def build_ncd_card() -> str:
 # ---------------------------------------------------------------------------
 
 CORE_STACK = [
-    # (title, glyph, glyph palette, accent, accent dark, [(tech, what it is used for)])
-    ("MOBILE CLIENT", art.GLYPH_PHONE, art.GLYPH_PHONE_PALETTE, P["cyan"], P["blue_dark"],
+    # (title, glyph, glyph palette, accent, [(tech, what it is used for)])
+    ("MOBILE CLIENT", art.GLYPH_PHONE, art.GLYPH_PHONE_PALETTE, P["cyan"],
      [("FLUTTER", "IOS + ANDROID"), ("DART", "APP LOGIC")]),
-    ("BACKEND CORE", art.GLYPH_LEAF, art.GLYPH_LEAF_PALETTE, P["emerald_hi"], P["emerald_dark"],
+    ("BACKEND CORE", art.GLYPH_LEAF, art.GLYPH_LEAF_PALETTE, P["emerald_hi"],
      [("GO", "MICROSERVICES"), ("SPRING BOOT", "BACKEND APIS")]),
-    ("CLOUD & DATA", art.GLYPH_DB, art.GLYPH_DB_PALETTE, P["gold_hi"], P["gold_dark"],
+    ("CLOUD & DATA", art.GLYPH_DB, art.GLYPH_DB_PALETTE, P["gold_hi"],
      [("SUPABASE", "SQL + AUTH"), ("FIREBASE", "APP SERVICES")]),
 ]
 
@@ -243,15 +204,13 @@ def build_skill_tree() -> str:
     h = 93
     parts = [
         render_rpg_window(2, 2, 276, h - 4),
-        text("EQUIPPED CORE STACK", 10, 8, P["cyan"], shadow=True),
+        text("CORE STACK", 10, 8, P["text_hi"], shadow=True),
+        rect(9, 18, 262, 1, P["grid_line"]),
     ]
-    right = "PRODUCTION LOADOUT"
-    parts.append(text(right, 271 - text_width(right, font="4x6"), 9, P["text_dim"], font="4x6"))
-    parts.append(rect(9, 18, 262, 1, P["grid_line"]))
 
-    for i, (title, glyph, gpal, accent, accent_dark, items) in enumerate(CORE_STACK):
+    for i, (title, glyph, gpal, accent, items) in enumerate(CORE_STACK):
         x = 9 + i * 89
-        parts.append(render_rpg_window(x, 22, 84, 63, fill=P["bg_inner"], hi=accent, mid=accent_dark, with_rivets=False))
+        parts.append(render_rpg_window(x, 22, 84, 63, fill=P["bg_inner"], with_rivets=False))
         parts.append(render_sprite(glyph, gpal, x + 6, 28))
         parts.append(text(title, x + 6 + len(glyph[0]) + 3, 29, accent, font="4x6"))
         parts.append(rect(x + 6, 38, 72, 1, P["grid_line"]))
@@ -316,7 +275,7 @@ def tech_icon(name: str) -> tuple[list[str], dict[str, str]]:
 def build_inventory() -> str:
     chip_h, row_pitch, gap, left, right = 12, 14, 3, 9, 271
     body: list[str] = [
-        text("FULL INVENTORY // ALL TOOLS & STACKS", 10, 8, P["gold_hi"], shadow=True),
+        text("FULL INVENTORY", 10, 8, P["text_hi"], shadow=True),
         rect(9, 18, 262, 1, P["grid_line"]),
     ]
     y = 22
@@ -356,7 +315,6 @@ def build_all() -> dict[str, str]:
     return {
         "hero-pixel-banner.svg": build_hero(),
         "pixel-footer.svg": build_footer(),
-        "pixel-divider.svg": build_divider(),
         "pixel-icon-quests.svg": build_icon("Quest Log", art.ICON_QUESTS, art.ICON_QUESTS_PALETTE),
         "pixel-icon-skills.svg": build_icon("Skill Tree", art.ICON_SKILLS, art.ICON_SKILLS_PALETTE),
         "pixel-icon-stats.svg": build_icon("Player Stats", art.ICON_STATS, art.ICON_STATS_PALETTE),

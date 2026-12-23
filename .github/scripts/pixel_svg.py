@@ -16,6 +16,10 @@ PALETTE = {
     "border_mid": "#2b4570",
     "border_hi": "#58a6ff",
     "border_corner": "#93c5fd",
+    # Quiet frame for every panel except the hero, which passes the bright border_* colors.
+    "frame_hi": "#2b4570",
+    "frame_mid": "#1b2a48",
+    "frame_corner": "#3f5f92",
     "grid_line": "#223052",
     "text_hi": "#f0f6fc",
     "text_mid": "#a9bbd8",
@@ -278,9 +282,9 @@ def render_rpg_window(
     h: int,
     fill: str = PALETTE["bg_panel"],
     outer: str = PALETTE["border_dark"],
-    hi: str = PALETTE["border_hi"],
-    mid: str = PALETTE["border_mid"],
-    corner: str = PALETTE["border_corner"],
+    hi: str = PALETTE["frame_hi"],
+    mid: str = PALETTE["frame_mid"],
+    corner: str = PALETTE["frame_corner"],
     with_rivets: bool = True,
 ) -> str:
     """Render a classic 16-bit SNES/GBA beveled pixel RPG window frame."""
