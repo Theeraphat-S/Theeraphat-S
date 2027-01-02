@@ -2,9 +2,7 @@
 
 <img src="assets/hero-pixel-banner.svg" alt="Pixel art banner: Theeraphat Srimontha (Oven), Mobile &amp; Super-App Engineer, beside a developer coding at night with a black cat on the desk." width="840" />
 
-# Theeraphat Srimontha (Oven)
-
-**Mobile &amp; Super-App Engineer** building Flutter apps for iOS and Android, backed by Go and Spring Boot services.
+Building Flutter apps for iOS and Android, backed by Go and Spring Boot services
 
 <a href="mailto:theeraphat.sm@gmail.com">
   <img src="assets/btn-email.svg" alt="Email Theeraphat Srimontha at theeraphat.sm@gmail.com" width="336" height="30" />

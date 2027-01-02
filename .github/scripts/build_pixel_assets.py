@@ -190,12 +190,13 @@ def build_ncd_card() -> str:
 # ---------------------------------------------------------------------------
 
 CORE_STACK = [
+    # One accent: mobile leads, the rest stay neutral.
     # (title, glyph, glyph palette, accent, [(tech, what it is used for)])
     ("MOBILE CLIENT", art.GLYPH_PHONE, art.GLYPH_PHONE_PALETTE, P["cyan"],
      [("FLUTTER", "IOS + ANDROID"), ("DART", "APP LOGIC")]),
-    ("BACKEND CORE", art.GLYPH_LEAF, art.GLYPH_LEAF_PALETTE, P["emerald_hi"],
+    ("BACKEND CORE", art.GLYPH_LEAF, art.GLYPH_LEAF_PALETTE, P["text_mid"],
      [("GO", "MICROSERVICES"), ("SPRING BOOT", "BACKEND APIS")]),
-    ("CLOUD & DATA", art.GLYPH_DB, art.GLYPH_DB_PALETTE, P["gold_hi"],
+    ("CLOUD & DATA", art.GLYPH_DB, art.GLYPH_DB_PALETTE, P["text_mid"],
      [("SUPABASE", "SQL + AUTH"), ("FIREBASE", "APP SERVICES")]),
 ]
 
@@ -234,16 +235,16 @@ def build_skill_tree() -> str:
 # ---------------------------------------------------------------------------
 
 INVENTORY = [
-    ("LANGUAGES", P["cyan"], ["DART", "TYPESCRIPT", "JAVASCRIPT", "GO", "JAVA", "KOTLIN",
-                              "PYTHON", "C++", "C", "C#", "RUBY", "BASH"]),
-    ("FRONTEND & CROSS-PLATFORM", P["blue"], ["FLUTTER", "REACT", "VUE", "TAURI", "WORDPRESS", "HTML", "CSS"]),
-    ("BACKEND, CLOUD & DB", P["emerald_hi"], ["NODE.JS", "SPRING", "FIREBASE", "DOCKER", "CLOUDFLARE", "AZURE",
-                                              "POSTGRESQL", "SUPABASE", "MYSQL", "SQLITE"]),
-    ("TOOLS, ENGINES & CREATIVE", P["gold_hi"], ["GIT", "GITHUB", "GITLAB", "BITBUCKET", "VS CODE",
-                                                 "VISUAL STUDIO", "ANDROID STUDIO", "ECLIPSE", "POSTMAN",
-                                                 "SWAGGER", "CMAKE", "UBUNTU", "WINDOWS", "UNITY", "GODOT",
-                                                 "ROBLOX STUDIO", "FIGMA", "PHOTOSHOP", "PREMIERE PRO",
-                                                 "AFTER EFFECTS"]),
+    ("LANGUAGES", ["DART", "TYPESCRIPT", "JAVASCRIPT", "GO", "JAVA", "KOTLIN",
+                   "PYTHON", "C++", "C", "C#", "RUBY", "BASH"]),
+    ("FRONTEND & CROSS-PLATFORM", ["FLUTTER", "REACT", "VUE", "TAURI", "WORDPRESS", "HTML", "CSS"]),
+    ("BACKEND, CLOUD & DB", ["NODE.JS", "SPRING", "FIREBASE", "DOCKER", "CLOUDFLARE", "AZURE",
+                             "POSTGRESQL", "SUPABASE", "MYSQL", "SQLITE"]),
+    ("TOOLS, ENGINES & CREATIVE", ["GIT", "GITHUB", "GITLAB", "BITBUCKET", "VS CODE",
+                                   "VISUAL STUDIO", "ANDROID STUDIO", "ECLIPSE", "POSTMAN",
+                                   "SWAGGER", "CMAKE", "UBUNTU", "WINDOWS", "UNITY", "GODOT",
+                                   "ROBLOX STUDIO", "FIGMA", "PHOTOSHOP", "PREMIERE PRO",
+                                   "AFTER EFFECTS"]),
 ]
 
 
@@ -279,9 +280,9 @@ def build_inventory() -> str:
         rect(9, 18, 262, 1, P["grid_line"]),
     ]
     y = 22
-    for label, accent, items in INVENTORY:
-        body.append(rect(9, y, 2, 6, accent))
-        body.append(text(label, 14, y, accent, font="4x6"))
+    for label, items in INVENTORY:
+        body.append(rect(9, y, 2, 6, P["text_mid"]))
+        body.append(text(label, 14, y, P["text_mid"], font="4x6"))
         y += 9
         x = left
         for item in items:
@@ -294,7 +295,7 @@ def build_inventory() -> str:
             body += [
                 rect(x, y, w, chip_h, DARK),
                 rect(x + 1, y + 1, w - 2, chip_h - 2, P["bg_inner"]),
-                rect(x + 1, y + 1, w - 2, 1, accent, 'opacity="0.5"'),
+                rect(x + 1, y + 1, w - 2, 1, P["text_mid"], 'opacity="0.5"'),
                 render_sprite(icon, icon_pal, x + 4, y + 3),
                 text(item, x + 4 + iw + 3, y + 3, P["text_hi"]),
             ]

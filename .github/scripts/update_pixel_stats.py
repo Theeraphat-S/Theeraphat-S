@@ -20,7 +20,6 @@ from pixel_svg import (
     render_pixel_bar,
     render_pixel_text,
     render_rpg_window,
-    render_sprite,
     text_width,
     wrap_svg,
 )
@@ -63,30 +62,6 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
   }
 }
 """
-
-TROPHY_SPRITE = [
-    "...YYYYYY...",
-    "..YGGGGGGY..",
-    ".YYGYYYYGYY.",
-    ".Y.YGGGGY.Y.",
-    ".Y.YGGGGY.Y.",
-    "..YYGGGGYY..",
-    "....YYYY....",
-    "....YGGY....",
-    "...YYYYYY...",
-    "..YGGGGGGY..",
-]
-
-CRYSTAL_SPRITE = [
-    "....CC....",
-    "...CBBc...",
-    "..CBWWBc..",
-    ".CBBWWBBc.",
-    ".CBBBBBBc.",
-    "..CBCCBc..",
-    "...CBBc...",
-    "....CC....",
-]
 
 DEFAULT_SEED_DATA = {
     # Snapshot of real values from 2026-11-28, used only for offline previews (--seed).
@@ -194,20 +169,11 @@ def build_stats_svg(data: dict) -> str:
         render_rpg_window(2, 79, 276, 14, fill=PALETTE["bg_deep"], with_rivets=False),
     ]
 
-    # Left Header + Trophy Sprite
-    parts.append(
-        render_sprite(
-            TROPHY_SPRITE,
-            {"Y": PALETTE["gold"], "G": PALETTE["gold_hi"]},
-            x=9,
-            y=8,
-            scale=1,
-        )
-    )
+    # Left Header
     parts.append(
         render_pixel_text(
             "PAST YEAR",
-            24,
+            9,
             10,
             PALETTE["text_hi"],
             scale=1,
@@ -256,25 +222,11 @@ def build_stats_svg(data: dict) -> str:
             )
         )
 
-    # Right Header + Crystal Sprite
-    parts.append(
-        render_sprite(
-            CRYSTAL_SPRITE,
-            {
-                "C": PALETTE["blue_dark"],
-                "B": PALETTE["cyan"],
-                "c": PALETTE["blue"],
-                "W": PALETTE["text_hi"],
-            },
-            x=145,
-            y=9,
-            scale=1,
-        )
-    )
+    # Right Header
     parts.append(
         render_pixel_text(
             "REPO LANGUAGES",
-            158,
+            145,
             10,
             PALETTE["text_hi"],
             scale=1,
