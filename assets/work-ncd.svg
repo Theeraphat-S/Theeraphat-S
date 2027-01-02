@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="840" height="240" shape-rendering="crispEdges" role="img" aria-label="NCD Screening">
+  <title>NCD Screening</title>
+  <desc>Pixel heart on a monitor with an EKG trace running through it.</desc>
+  <rect x="3" y="2" width="274" height="76" fill="#050811"/>
+  <rect x="2" y="3" width="276" height="74" fill="#050811"/>
+  <rect x="3" y="3" width="274" height="74" fill="#1b2a48"/>
+  <rect x="3" y="3" width="273" height="1" fill="#2b4570"/>
+  <rect x="3" y="3" width="1" height="73" fill="#2b4570"/>
+  <rect x="4" y="4" width="272" height="72" fill="#050811"/>
+  <rect x="5" y="5" width="270" height="70" fill="#12182b"/>
+  <rect x="3" y="3" width="2" height="2" fill="#3f5f92"/>
+  <rect x="275" y="3" width="2" height="2" fill="#3f5f92"/>
+  <rect x="3" y="75" width="2" height="2" fill="#3f5f92"/>
+  <rect x="275" y="75" width="2" height="2" fill="#3f5f92"/>
+  <rect x="19" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="34" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="49" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="64" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="79" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="94" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="109" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="124" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="139" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="154" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="169" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="184" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="199" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="214" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="229" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="244" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="259" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="274" y="5" width="1" height="70" fill="#18213a"/>
+  <rect x="5" y="19" width="270" height="1" fill="#18213a"/>
+  <rect x="5" y="34" width="270" height="1" fill="#18213a"/>
+  <rect x="5" y="49" width="270" height="1" fill="#18213a"/>
+  <rect x="5" y="64" width="270" height="1" fill="#18213a"/>
+  <path d="M119 20h12v3h-12zM143 20h12v3h-12zM116 23h3v3h-3zM131 23h3v3h-3zM140 23h3v3h-3zM155 23h3v3h-3zM113 26h3v3h-3zM134 26h6v3h-6zM158 26h3v3h-3zM113 29h3v3h-3zM158 29h3v3h-3zM113 32h3v3h-3zM158 32h3v3h-3zM113 35h3v3h-3zM158 35h3v3h-3zM113 38h3v3h-3zM158 38h3v3h-3zM113 41h3v3h-3zM158 41h3v3h-3zM116 44h3v3h-3zM155 44h3v3h-3zM119 47h3v3h-3zM152 47h3v3h-3zM122 50h3v3h-3zM149 50h3v3h-3zM125 53h3v3h-3zM146 53h3v3h-3zM128 56h3v3h-3zM143 56h3v3h-3zM131 59h3v3h-3zM140 59h3v3h-3zM134 62h6v3h-6z" fill="#050811" shape-rendering="crispEdges"/>
+  <path d="M119 23h12v3h-12zM143 23h12v3h-12zM116 26h18v3h-18zM140 26h18v3h-18zM116 29h3v3h-3zM125 29h33v3h-33zM116 32h3v3h-3zM122 32h36v3h-36zM116 35h42v3h-42zM116 38h42v3h-42zM116 41h42v3h-42zM119 44h36v3h-36zM122 47h30v3h-30zM125 50h24v3h-24zM128 53h18v3h-18zM131 56h12v3h-12zM134 59h6v3h-6z" fill="#f43f5e" shape-rendering="crispEdges"/>
+  <path d="M119 29h6v3h-6zM119 32h3v3h-3z" fill="#fb7185" shape-rendering="crispEdges"/>
+  <path d="M5 35h3v3h-3zM8 35h3v3h-3zM11 35h3v3h-3zM14 35h3v3h-3zM17 35h3v3h-3zM20 35h3v3h-3zM23 35h3v3h-3zM26 35h3v3h-3zM29 35h3v3h-3zM32 35h3v3h-3zM35 35h3v3h-3zM38 35h3v3h-3zM41 35h3v3h-3zM44 35h3v3h-3zM47 35h3v3h-3zM50 35h3v3h-3zM53 35h3v3h-3zM56 29h3v3h-3zM56 32h3v3h-3zM59 23h3v3h-3zM59 26h3v3h-3zM62 26h3v3h-3zM62 29h3v3h-3zM62 32h3v3h-3zM62 35h3v3h-3zM62 38h3v3h-3zM65 41h3v3h-3zM65 44h3v3h-3zM68 38h3v3h-3zM68 41h3v3h-3zM71 35h3v3h-3zM74 35h3v3h-3zM77 35h3v3h-3zM80 35h3v3h-3zM83 35h3v3h-3zM86 35h3v3h-3zM89 35h3v3h-3zM92 35h3v3h-3zM95 35h3v3h-3zM98 35h3v3h-3zM101 35h3v3h-3zM104 35h3v3h-3zM107 35h3v3h-3zM110 35h3v3h-3zM161 35h3v3h-3zM164 35h3v3h-3zM167 35h3v3h-3zM170 35h3v3h-3zM173 35h3v3h-3zM176 35h3v3h-3zM179 35h3v3h-3zM182 35h3v3h-3zM185 35h3v3h-3zM188 35h3v3h-3zM191 35h3v3h-3zM194 35h3v3h-3zM197 35h3v3h-3zM200 29h3v3h-3zM200 32h3v3h-3zM203 23h3v3h-3zM203 26h3v3h-3zM206 26h3v3h-3zM206 29h3v3h-3zM206 32h3v3h-3zM206 35h3v3h-3zM206 38h3v3h-3zM209 41h3v3h-3zM209 44h3v3h-3zM212 38h3v3h-3zM212 41h3v3h-3zM215 35h3v3h-3zM218 35h3v3h-3zM221 35h3v3h-3zM224 35h3v3h-3zM227 35h3v3h-3zM230 35h3v3h-3zM233 35h3v3h-3zM236 35h3v3h-3zM239 35h3v3h-3zM242 35h3v3h-3zM245 35h3v3h-3zM248 35h3v3h-3zM251 35h3v3h-3zM254 35h3v3h-3zM257 35h3v3h-3zM260 35h3v3h-3zM263 35h3v3h-3zM266 35h3v3h-3zM269 35h3v3h-3zM272 35h3v3h-3z" fill="#38bdf8"/>
+  <path d="M113 35h3v3h-3zM116 35h3v3h-3zM119 35h3v3h-3zM122 35h3v3h-3zM125 35h3v3h-3zM128 29h3v3h-3zM128 32h3v3h-3zM131 23h3v3h-3zM131 26h3v3h-3zM134 26h3v3h-3zM134 29h3v3h-3zM134 32h3v3h-3zM134 35h3v3h-3zM134 38h3v3h-3zM137 41h3v3h-3zM137 44h3v3h-3zM140 38h3v3h-3zM140 41h3v3h-3zM143 35h3v3h-3zM146 35h3v3h-3zM149 35h3v3h-3zM152 35h3v3h-3zM155 35h3v3h-3zM158 35h3v3h-3z" fill="#f0f6fc"/>
+</svg>

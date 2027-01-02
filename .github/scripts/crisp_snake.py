@@ -2,7 +2,8 @@
 
 snk draws rounded, anti-aliased cells. This rewrites them in place to square,
 crisp-edged pixels: rounded corners are removed and geometricPrecision becomes
-crispEdges. Safe to run more than once.
+crispEdges. It also stops the animation for people who ask for reduced motion.
+Safe to run more than once.
 
     python .github/scripts/crisp_snake.py assets/github-snake-dark.svg
 """
@@ -23,6 +24,10 @@ def crispify(svg: str) -> str:
     svg = re.sub(r'\s(rx|ry)="[^"]*"', "", svg)
     if 'shape-rendering="crispEdges"' not in svg[:300]:
         svg = svg.replace("<svg ", '<svg shape-rendering="crispEdges" ', 1)
+    if "prefers-reduced-motion" not in svg:
+        svg = svg.replace(
+            "</style>", "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>", 1
+        )
     # Solid panel background so the snake reads as a dark pixel panel in light mode too.
     if 'id="panel-bg"' not in svg:
         x, y, w, h = (int(float(v)) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split())

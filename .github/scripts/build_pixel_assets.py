@@ -152,162 +152,73 @@ def build_button(
 
 
 # ---------------------------------------------------------------------------
-# Project cards
+# Project scenes: no lettering, so they read the same on a phone
 # ---------------------------------------------------------------------------
 
-def build_pinto_card() -> str:
-    """48x48 grid shown at 2x (96px): green quest frame around the pixelated Pinto logo."""
+def shop_front(x: int, w: int, stripe: str) -> str:
+    """Lit shop with a striped awning, standing on the pavement at y=66. w is a multiple of 8."""
     parts = [
-        render_rpg_window(0, 0, 48, 48, fill=art.PINTO_LOGO_PALETTE["D"], mid=P["emerald_dark"],
-                          hi=P["emerald_hi"], corner=P["gold_hi"]),
-        render_sprite(art.PINTO_LOGO, art.PINTO_LOGO_PALETTE, 4, 4),
+        rect(x + 2, 34, w - 4, 32, DARK),
+        rect(x + 3, 34, w - 6, 32, P["bg_inner"]),
+        rect(x + 6, 40, w - 12, 18, P["gold_dark"]),
+        rect(x + 6, 40, w - 12, 3, P["gold"]),
+        rect(x + 4, 57, w - 8, 3, P["text_dim"]),
+        rect(x, 24, w, 2, DARK),
     ]
-    return wrap_svg(48, 48, 2, "Pinto App", "Pinto App logo in a pixel quest frame.", "\n  ".join(parts))
+    for i in range(w // 8):
+        color = P["text_hi"] if i % 2 else stripe
+        parts += [rect(x + i * 8, 26, 8, 10, color), rect(x + i * 8 + 1, 36, 6, 2, color)]
+    return "\n  ".join(parts)
 
 
-def build_ncd_card() -> str:
-    """32x32 grid shown at 3x (96px): heart with an EKG trace."""
-    heart_px = {(7 + c, 7 + r) for r, row in enumerate(art.HEART) for c, ch in enumerate(row) if ch == "C" or ch == "D"}
-    inside = [(x, y) for x, y in art.EKG_TRACE if (x, y) in heart_px]
-    outside = [(x, y) for x, y in art.EKG_TRACE if (x, y) not in heart_px]
+def build_pinto_scene() -> str:
+    """Night street: the Pinto sign beside a food stall and a merchant's shop."""
+    city = [(5, 30, 14), (70, 20, 16), (86, 32, 10), (168, 14, 18), (186, 28, 8), (262, 22, 13)]
+    stars = [(12, 12), (74, 10), (98, 15), (120, 9), (146, 14), (196, 11), (224, 16), (250, 10)]
+    parts = [render_rpg_window(2, 2, 276, 76, fill="#0b1121")]
+    parts += [rect(x, y, w, 66 - y, "#152142") for x, y, w in city]
+    parts += [rect(x + 3, y + 5, 1, 1, P["gold_hi"]) for x, y, _ in city]
+    parts += [rect(x, y, 1, 1, P["border_corner"]) for x, y in stars]
+    parts += [
+        rect(5, 66, 270, 9, P["bg_panel"]),
+        rect(5, 66, 270, 1, P["border_mid"]),
+        rect(28, 55, 3, 11, P["frame_corner"]),
+        rect(53, 55, 3, 11, P["frame_corner"]),
+        render_rpg_window(19, 9, 46, 46, fill=art.PINTO_LOGO_PALETTE["D"], mid=P["emerald_dark"],
+                          hi=P["emerald_hi"], with_rivets=False),
+        render_sprite(art.PINTO_LOGO, art.PINTO_LOGO_PALETTE, 22, 12),
+        shop_front(92, 72, P["rose"]),
+        shop_front(184, 72, P["emerald"]),
+    ]
+    parts += [render_sprite(art.BOWL, art.BOWL_PALETTE, x, 47) for x in (106, 135)]
+    parts += [render_sprite(art.BAG, art.BAG_PALETTE, x, 48) for x in (197, 215, 233)]
+    parts.append(render_sprite(art.FOOTER_CAT, art.FOOTER_CAT_PALETTE, 68, 58))
+    return wrap_svg(280, 80, 3, "Pinto App",
+                    "Pixel night street: the Pinto sign, a noodle stall, a shop and a sleeping cat.",
+                    "\n  ".join(parts))
 
-    def dots(points: list[tuple[int, int]], color: str) -> str:
-        d = "".join(f"M{x} {y}h1v1h-1z" for x, y in points)
+
+def build_ncd_scene() -> str:
+    """Heart monitor: everything is drawn in 3px blocks, with the beat repeated across the screen."""
+    px, ox, oy = 3, 29, -2  # block size and where the 32x32 emblem grid starts, in blocks
+    heart = {(7 + ox + c, 7 + oy + r) for r, row in enumerate(art.HEART) for c, ch in enumerate(row) if ch != "."}
+    trace = {(x + ox + beat * 24, y + oy) for beat in (-1, 0, 1) for x, y in art.EKG_TRACE}
+    trace |= {(x, 12 + oy) for x in (*range(9), *range(81, 90))}  # flat line out to both edges
+
+    def blocks(points: set[tuple[int, int]], color: str) -> str:
+        d = "".join(f"M{5 + x * px} {5 + y * px}h{px}v{px}h-{px}z" for x, y in sorted(points))
         return f'<path d="{d}" fill="{color}"/>'
 
-    parts = [
-        render_rpg_window(0, 0, 32, 32, fill=P["bg_panel"], mid="#4c1d3d", hi=P["rose_hi"], corner=P["gold_hi"]),
-        render_sprite(art.HEART, art.HEART_PALETTE, 7, 7),
-        dots(outside, P["cyan"]),
-        dots(inside, P["text_hi"]),
-        render_sprite(art.GLYPH_PLUS, art.GLYPH_PLUS_PALETTE, 23, 23),
+    parts = [render_rpg_window(2, 2, 276, 76)]
+    parts += [rect(x, 5, 1, 70, P["bg_inner"]) for x in range(19, 275, 15)]
+    parts += [rect(5, y, 270, 1, P["bg_inner"]) for y in range(19, 75, 15)]
+    parts += [
+        render_sprite(art.HEART, art.HEART_PALETTE, 5 + (7 + ox) * px, 5 + (7 + oy) * px, scale=px),
+        blocks(trace - heart, P["cyan"]),
+        blocks(trace & heart, P["text_hi"]),
     ]
-    return wrap_svg(32, 32, 3, "NCD Screening", "Pixel heart with an EKG trace for NCD Screening.", "\n  ".join(parts))
-
-
-# ---------------------------------------------------------------------------
-# Skill tree (core stack)
-# ---------------------------------------------------------------------------
-
-CORE_STACK = [
-    # One accent: mobile leads, the rest stay neutral.
-    # (title, glyph, glyph palette, accent, [(tech, what it is used for)])
-    ("MOBILE CLIENT", art.GLYPH_PHONE, art.GLYPH_PHONE_PALETTE, P["cyan"],
-     [("FLUTTER", "IOS + ANDROID"), ("DART", "APP LOGIC")]),
-    ("BACKEND CORE", art.GLYPH_LEAF, art.GLYPH_LEAF_PALETTE, P["text_mid"],
-     [("GO", "MICROSERVICES"), ("SPRING BOOT", "BACKEND APIS")]),
-    ("CLOUD & DATA", art.GLYPH_DB, art.GLYPH_DB_PALETTE, P["text_mid"],
-     [("SUPABASE", "SQL + AUTH"), ("FIREBASE", "APP SERVICES")]),
-]
-
-
-def build_skill_tree() -> str:
-    h = 93
-    parts = [
-        render_rpg_window(2, 2, 276, h - 4),
-        text("CORE STACK", 10, 8, P["text_hi"], shadow=True),
-        rect(9, 18, 262, 1, P["grid_line"]),
-    ]
-
-    for i, (title, glyph, gpal, accent, items) in enumerate(CORE_STACK):
-        x = 9 + i * 89
-        parts.append(render_rpg_window(x, 22, 84, 63, fill=P["bg_inner"], with_rivets=False))
-        parts.append(render_sprite(glyph, gpal, x + 6, 28))
-        parts.append(text(title, x + 6 + len(glyph[0]) + 3, 29, accent, font="4x6"))
-        parts.append(rect(x + 6, 38, 72, 1, P["grid_line"]))
-        for j, (tech, role) in enumerate(items):
-            y = 43 + j * 20
-            if text_width(tech) > 66 or text_width(role, font="4x6") > 66:
-                raise ValueError(f"skill tree text too wide: {tech} / {role}")
-            parts.append(rect(x + 6, y + 2, 3, 3, accent))
-            parts.append(text(tech, x + 12, y, P["text_hi"]))
-            parts.append(text(role, x + 12, y + 9, P["text_mid"], font="4x6"))
-    return wrap_svg(
-        280, h, 3, "Core Stack Skill Tree",
-        "Core technologies: Flutter and Dart for mobile, Go and Spring Boot for backend services, "
-        "Supabase and Firebase for cloud and data.",
-        "\n  ".join(parts),
-    )
-
-
-# ---------------------------------------------------------------------------
-# Full inventory
-# ---------------------------------------------------------------------------
-
-INVENTORY = [
-    ("LANGUAGES", ["DART", "TYPESCRIPT", "JAVASCRIPT", "GO", "JAVA", "KOTLIN",
-                   "PYTHON", "C++", "C", "C#", "RUBY", "BASH"]),
-    ("FRONTEND & CROSS-PLATFORM", ["FLUTTER", "REACT", "VUE", "TAURI", "WORDPRESS", "HTML", "CSS"]),
-    ("BACKEND, CLOUD & DB", ["NODE.JS", "SPRING", "FIREBASE", "DOCKER", "CLOUDFLARE", "AZURE",
-                             "POSTGRESQL", "SUPABASE", "MYSQL", "SQLITE"]),
-    ("TOOLS, ENGINES & CREATIVE", ["GIT", "GITHUB", "GITLAB", "BITBUCKET", "VS CODE",
-                                   "VISUAL STUDIO", "ANDROID STUDIO", "ECLIPSE", "POSTMAN",
-                                   "SWAGGER", "CMAKE", "UBUNTU", "WINDOWS", "UNITY", "GODOT",
-                                   "ROBLOX STUDIO", "FIGMA", "PHOTOSHOP", "PREMIERE PRO",
-                                   "AFTER EFFECTS"]),
-]
-
-
-BADGE_MASKS = {
-    "square": lambda w: ["." + "A" * (w - 2) + "."] + ["A" * w] * 5 + ["." + "A" * (w - 2) + "."],
-    "circle": lambda w: ["..AAA..", ".AAAAA.", "AAAAAAA", "AAAAAAA", "AAAAAAA", ".AAAAA.", "..AAA.."],
-}
-
-
-def tech_icon(name: str) -> tuple[list[str], dict[str, str]]:
-    """Return a 7px-tall sprite and palette for an inventory item (see pixel_art.TECH_ICONS)."""
-    spec = art.TECH_ICONS[name]
-    if spec[0] == "sprite":
-        return spec[1], spec[2]
-    _, letters, shape, bg, fg = spec
-    if shape == "circle" and len(letters) != 1:
-        raise ValueError(f"circle badge {name!r} fits one letter")
-    w = 7 if len(letters) == 1 else 9
-    grid = [list(row) for row in BADGE_MASKS[shape](w)]
-    starts = [2] if len(letters) == 1 else [1, 5]
-    for ch, sx in zip(letters, starts):
-        for r, bits in enumerate(art.MINI_FONT[ch]):
-            for c, bit in enumerate(bits):
-                if bit == "1":
-                    grid[1 + r][sx + c] = "B"
-    return ["".join(row) for row in grid], {"A": bg, "B": fg}
-
-
-def build_inventory() -> str:
-    chip_h, row_pitch, gap, left, right = 12, 14, 3, 9, 271
-    body: list[str] = [
-        text("FULL INVENTORY", 10, 8, P["text_hi"], shadow=True),
-        rect(9, 18, 262, 1, P["grid_line"]),
-    ]
-    y = 22
-    for label, items in INVENTORY:
-        body.append(rect(9, y, 2, 6, P["text_mid"]))
-        body.append(text(label, 14, y, P["text_mid"], font="4x6"))
-        y += 9
-        x = left
-        for item in items:
-            icon, icon_pal = tech_icon(item)
-            iw = len(icon[0])
-            w = 4 + iw + 3 + text_width(item) + 4
-            if x + w > right:
-                x = left
-                y += row_pitch
-            body += [
-                rect(x, y, w, chip_h, DARK),
-                rect(x + 1, y + 1, w - 2, chip_h - 2, P["bg_inner"]),
-                rect(x + 1, y + 1, w - 2, 1, P["text_mid"], 'opacity="0.5"'),
-                render_sprite(icon, icon_pal, x + 4, y + 3),
-                text(item, x + 4 + iw + 3, y + 3, P["text_hi"]),
-            ]
-            x += w + gap
-        y += row_pitch + 4
-    h = y + 3
-    parts = [render_rpg_window(2, 2, 276, h - 4)] + body
-    return wrap_svg(
-        280, h, 3, "Full Inventory — Languages, Frameworks, Databases, Tools, and Engines",
-        "Complete technology inventory as pixel item chips, each with a small pixel logo.",
-        "\n  ".join(parts),
-    )
+    return wrap_svg(280, 80, 3, "NCD Screening", "Pixel heart on a monitor with an EKG trace running through it.",
+                    "\n  ".join(parts))
 
 
 # ---------------------------------------------------------------------------
@@ -316,10 +227,9 @@ def build_all() -> dict[str, str]:
     return {
         "hero-pixel-banner.svg": build_hero(),
         "pixel-footer.svg": build_footer(),
-        "pixel-icon-quests.svg": build_icon("Quest Log", art.ICON_QUESTS, art.ICON_QUESTS_PALETTE),
-        "pixel-icon-skills.svg": build_icon("Skill Tree", art.ICON_SKILLS, art.ICON_SKILLS_PALETTE),
-        "pixel-icon-stats.svg": build_icon("Player Stats", art.ICON_STATS, art.ICON_STATS_PALETTE),
-        "pixel-icon-snake.svg": build_icon("Contribution Snake", art.ICON_SNAKE, art.ICON_SNAKE_PALETTE),
+        "pixel-icon-quests.svg": build_icon("Work", art.ICON_QUESTS, art.ICON_QUESTS_PALETTE),
+        "pixel-icon-skills.svg": build_icon("Stack", art.ICON_SKILLS, art.ICON_SKILLS_PALETTE),
+        "pixel-icon-stats.svg": build_icon("Activity", art.ICON_STATS, art.ICON_STATS_PALETTE),
         "btn-google-play.svg": build_button("GOOGLE PLAY", "Google Play", art.GLYPH_PLAY, art.GLYPH_PLAY_PALETTE,
                                            P["emerald_dark"], P["emerald_hi"], "#112822", width=94, top=3),
         "btn-app-store.svg": build_button("APP STORE", "App Store", art.GLYPH_APPLE, art.GLYPH_APPLE_PALETTE,
@@ -328,10 +238,8 @@ def build_all() -> dict[str, str]:
                                         "#5e1b3c", P["rose_hi"], "#261325", width=94, top=3),
         "btn-email.svg": build_button("EMAIL: THEERAPHAT.SM@GMAIL.COM", "Email Theeraphat Srimontha",
                                       art.GLYPH_MAIL, art.GLYPH_MAIL_PALETTE, "#784f12", P["gold_hi"], P["bg_inner"]),
-        "pixel-pinto-card.svg": build_pinto_card(),
-        "pixel-ncd-card.svg": build_ncd_card(),
-        "pixel-skill-tree.svg": build_skill_tree(),
-        "pixel-inventory.svg": build_inventory(),
+        "work-pinto.svg": build_pinto_scene(),
+        "work-ncd.svg": build_ncd_scene(),
     }
 
 

@@ -1,4 +1,4 @@
-"""Fetch GitHub profile statistics and generate assets/pixel-stats.svg."""
+"""Fetch GitHub profile statistics and generate assets/pixel-stats.svg and pixel-stats-phone.svg."""
 
 from __future__ import annotations
 
@@ -157,154 +157,78 @@ def fetch_github_stats(username: str, token: str) -> dict:
     }
 
 
-def build_stats_svg(data: dict) -> str:
-    """Render the past-year stats and repo languages card SVG."""
-    w, h = 280, 95
-    parts: list[str] = [
-        # Left window: past-year activity
-        render_rpg_window(2, 2, 132, 75),
-        # Right window: repo languages
-        render_rpg_window(138, 2, 140, 75),
-        # Bottom Sync Bar
-        render_rpg_window(2, 79, 276, 14, fill=PALETTE["bg_deep"], with_rivets=False),
-    ]
+def build_stats_svg(data: dict, phone: bool = False) -> str:
+    """Render the past-year stats and repo languages in one panel.
 
-    # Left Header
-    parts.append(
-        render_pixel_text(
-            "PAST YEAR",
-            9,
-            10,
-            PALETTE["text_hi"],
-            scale=1,
-            spacing=1,
-            font="5x7",
-            shadow_color=PALETTE["border_dark"],
-        )
-    )
-    parts.append(
-        f'<rect x="9" y="20" width="118" height="1" fill="{PALETTE["grid_line"]}"/>'
-    )
+    The phone version stacks the two halves in a panel half as wide, so its text is twice as big.
+    """
+    P = PALETTE
 
-    stat_rows = [
-        ("CONTRIBUTIONS", str(data["contributions"])),
-        ("COMMITS", str(data["commits"])),
-        ("PULL REQUESTS", str(data["prs"])),
-        ("ACTIVE DAYS", str(data["active_days"])),
-    ]
-    for idx, (label, val) in enumerate(stat_rows):
-        # One accent: the total leads, the rest stay neutral.
-        val_color = PALETTE["cyan"] if idx == 0 else PALETTE["text_hi"]
-        mark_color = PALETTE["cyan"] if idx == 0 else PALETTE["frame_corner"]
-        ry = 25 + idx * 12
-        parts.append(
-            f'<rect x="9" y="{ry}" width="118" height="10" fill="{PALETTE["bg_slot"]}"/>'
-        )
-        parts.append(
-            f'<rect x="9" y="{ry}" width="2" height="10" fill="{mark_color}"/>'
-        )
-        parts.append(
-            render_pixel_text(
-                label, 14, ry + 2, PALETTE["text_mid"], scale=1, spacing=1, font="4x6"
-            )
-        )
-        vw = text_width(val, scale=1, spacing=1, font="5x7")
-        parts.append(
-            render_pixel_text(
-                val,
-                124 - vw,
-                ry + 2,
-                val_color,
-                scale=1,
-                spacing=1,
-                font="5x7",
-                shadow_color=PALETTE["border_dark"],
-            )
-        )
+    def text(s: str, x: int, y: int, color: str, font: str = "4x6", scale: int = 1) -> str:
+        shadow = P["border_dark"] if font == "5x7" else None
+        return render_pixel_text(s, x, y, color, scale=scale, spacing=1, font=font, shadow_color=shadow)
 
-    # Right Header
-    parts.append(
-        render_pixel_text(
-            "REPO LANGUAGES",
-            145,
-            10,
-            PALETTE["text_hi"],
-            scale=1,
-            spacing=1,
-            font="5x7",
-            shadow_color=PALETTE["border_dark"],
-        )
-    )
-    parts.append(
-        f'<rect x="145" y="20" width="126" height="1" fill="{PALETTE["grid_line"]}"/>'
-    )
+    def text_right(s: str, right: int, y: int, color: str) -> str:
+        return text(s, right - text_width(s, font="4x6"), y, color)
 
-    langs = data.get("languages", [])[:5]
-    for idx, lang in enumerate(langs):
-        ly = 24 + idx * 10
-        name = str(lang["name"])[:10]
+    def line(x: int, y: int, w: int) -> str:
+        return f'<rect x="{x}" y="{y}" width="{w}" height="1" fill="{P["grid_line"]}"/>'
+
+    # One accent: the total and the top language lead, the rest stay neutral.
+    activity = [text("PAST YEAR", 9, 10, P["text_hi"], "5x7"), line(9, 20, 123)]
+    for x, y, label, key in [
+        (9, 26, "CONTRIBUTIONS", "contributions"),
+        (78, 26, "COMMITS", "commits"),
+        (9, 53, "PULL REQUESTS", "prs"),
+        (78, 53, "ACTIVE DAYS", "active_days"),
+    ]:
+        color = P["cyan"] if key == "contributions" else P["text_hi"]
+        activity += [text(str(data[key]), x, y, color, "5x7", 2), text(label, x, y + 16, P["text_mid"])]
+
+    languages = [text("REPO LANGUAGES", 145, 10, P["text_hi"], "5x7"), line(145, 20, 126)]
+    for idx, lang in enumerate(data.get("languages", [])[:5]):
+        y = 26 + idx * 10
         pct = float(lang["pct"])
-        pct_text = f"{pct:.1f}%"
-
-        parts.append(
-            render_pixel_text(
-                name, 145, ly + 1, PALETTE["text_hi"], scale=1, spacing=1, font="4x6"
-            )
-        )
-        # Bar length is the real share of all code, so 40% fills 40% of the track.
-        parts.append(
+        languages += [
+            text(str(lang["name"])[:10], 145, y, P["text_hi"]),
+            # Bar length is the real share of all code, so 40% fills 40% of the track.
             render_pixel_bar(
-                200,
-                ly + 1,
-                45,
-                6,
-                ratio=pct / 100,
-                fill=PALETTE["cyan"] if idx == 0 else PALETTE["frame_corner"],
-                hi=PALETTE["border_corner"] if idx == 0 else PALETTE["text_dim"],
+                200, y, 45, 6, ratio=pct / 100,
+                fill=P["cyan"] if idx == 0 else P["frame_corner"],
+                hi=P["border_corner"] if idx == 0 else P["text_dim"],
                 segmented=False,
-            )
-        )
-        pw = text_width(pct_text, scale=1, spacing=1, font="4x6")
-        parts.append(
-            render_pixel_text(
-                pct_text,
-                271 - pw,
-                ly + 1,
-                PALETTE["text_mid"],
-                scale=1,
-                spacing=1,
-                font="4x6",
-            )
-        )
+            ),
+            text_right(f"{pct:.1f}%", 271, y, P["text_mid"]),
+        ]
 
-    # Bottom Sync Status Strip
-    sync_left = "AUTO-SYNCED VIA GITHUB ACTIONS"
-    sync_right = f'LAST CHANGE {data["synced_at"]}'
-    parts.append(
-        render_pixel_text(
-            sync_left, 8, 83, PALETTE["text_dim"], scale=1, spacing=1, font="4x6"
-        )
-    )
-    rw = text_width(sync_right, scale=1, spacing=1, font="4x6")
-    parts.append(
-        render_pixel_text(
-            sync_right,
-            272 - rw,
-            83,
-            PALETTE["text_mid"],
-            scale=1,
-            spacing=1,
-            font="4x6",
-        )
-    )
+    synced = f'LAST CHANGE {data["synced_at"]}'
+    if phone:
+        w, h = 140, 168
+        body = [
+            render_rpg_window(2, 2, w - 4, h - 4),
+            f'<g transform="translate(-2 0)">{"".join(activity)}</g>',
+            f'<g transform="translate(-138 72)">{"".join(languages)}</g>',
+            line(7, 151, 126),
+            text(synced, 7, 155, P["text_dim"]),
+        ]
+    else:
+        w, h = 280, 96
+        body = [
+            render_rpg_window(2, 2, w - 4, h - 4),
+            *activity,
+            *languages,
+            line(9, 79, 262),
+            text("AUTO-SYNCED VIA GITHUB ACTIONS", 9, 83, P["text_dim"]),
+            text_right(synced, 271, 83, P["text_dim"]),
+        ]
 
     return wrap_svg(
         w,
         h,
         px_scale=3,
-        title="Theeraphat-S GitHub Player Stats",
+        title="Theeraphat-S GitHub activity",
         desc="Auto-updated GitHub commits, contributions, pull requests, active days, and top languages by code size across owned repositories.",
-        body="\n  ".join(parts),
+        body="\n  ".join(body),
     )
 
 
@@ -314,7 +238,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         default=str(SCRIPT_DIR.parent.parent / "assets" / "pixel-stats.svg"),
-        help="Output SVG file path",
+        help="Output SVG file path; the phone version is written beside it as *-phone.svg",
     )
     parser.add_argument(
         "--seed",
@@ -340,14 +264,16 @@ def main() -> int:
     stats_only = {k: v for k, v in data.items() if k != "synced_at"}
     fingerprint = f"<!-- stats:{json.dumps(stats_only, sort_keys=True)} -->"
     out_path = Path(args.output)
-    if out_path.exists() and fingerprint in out_path.read_text(encoding="utf-8"):
+    phone_path = out_path.with_name(f"{out_path.stem}-phone{out_path.suffix}")
+    if all(p.exists() and fingerprint in p.read_text(encoding="utf-8") for p in (out_path, phone_path)):
         print(f"Stats unchanged; kept {out_path}")
         return 0
 
-    svg_content = build_stats_svg(data).replace("</svg>\n", f"  {fingerprint}\n</svg>\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(svg_content, encoding="utf-8", newline="\n")
-    print(f"Generated {out_path} ({len(svg_content)} bytes)")
+    for path, phone in ((out_path, False), (phone_path, True)):
+        svg_content = build_stats_svg(data, phone).replace("</svg>\n", f"  {fingerprint}\n</svg>\n")
+        path.write_text(svg_content, encoding="utf-8", newline="\n")
+        print(f"Generated {path} ({len(svg_content)} bytes)")
     return 0
 
 

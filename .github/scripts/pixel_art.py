@@ -276,28 +276,8 @@ ICON_STATS = [  # trophy
     "................",
 ]
 
-ICON_SNAKE_PALETTE = {"A": "#3fb950", "B": "#7ee787", "K": "#050811", "W": "#f0f6fc", "R": "#f43f5e"}
-ICON_SNAKE = [  # S-shaped snake, head top-right with forked tongue
-    "..........AAAA..",
-    ".........ABBBBA.",
-    ".........ABWKBA.",
-    ".........ABBBBAR",
-    "..........ABBA.R",
-    "...AAAAAA.ABBA..",
-    "..ABBBBBBAABBA..",
-    ".ABBAAAABBBBA...",
-    ".ABA....AAAA....",
-    ".ABBAAAAAAAA....",
-    "..ABBBBBBBBBA...",
-    "...AAAAAAAABBA..",
-    "...........ABA..",
-    "..AAAAAAAAABBA..",
-    ".ABBBBBBBBBBA...",
-    "..AAAAAAAAAA....",
-]
-
 # ---------------------------------------------------------------------------
-# 7x7 button and card-header glyphs.
+# 7x7 button glyphs.
 # ---------------------------------------------------------------------------
 
 GLYPH_PLAY_PALETTE = {"A": "#7ee787", "B": "#fcd34d", "C": "#38bdf8"}
@@ -312,21 +292,12 @@ GLYPH_DOC = ["AAAAA..", "ABBBAA.", "ABBBBBA", "ABBAABA", "ABBBBBA", "ABBBBBA", "
 GLYPH_MAIL_PALETTE = {"A": "#f59e0b", "B": "#fcd34d", "C": "#f0f6fc"}
 GLYPH_MAIL = ["AAAAAAA", "ABCCCBA", "ABBCBBA", "ABBBBBA", "ABBBBBA", "ABBBBBA", "AAAAAAA"]
 
-GLYPH_PHONE_PALETTE = {"A": "#050811", "B": "#1f6feb", "C": "#38bdf8", "D": "#f0f6fc"}
-GLYPH_PHONE = ["AAAAA", "ABBBA", "ABCBA", "ABBBA", "ABBBA", "ABDBA", "AAAAA"]
-
-GLYPH_LEAF_PALETTE = {"A": "#050811", "B": "#7ee787", "C": "#f0f6fc"}
-GLYPH_LEAF = ["...AA..", "..ABBA.", ".ABCBA.", "ABBBBBA", "..ABAA.", ".ABAA..", ".AA...."]
-
-GLYPH_DB_PALETTE = {"A": "#050811", "B": "#fcd34d"}
-GLYPH_DB = [".AAAAA.", "ABBBBBA", ".AAAAA.", "ABBBBBA", ".AAAAA.", "ABBBBBA", ".AAAAA."]
-
 # ---------------------------------------------------------------------------
-# NCD Screening emblem: heart with an EKG trace (32x32 card, 3x in the README).
+# NCD Screening emblem: heart with an EKG trace, on a 32x32 grid.
 # ---------------------------------------------------------------------------
 
 HEART_PALETTE = {"B": "#050811", "C": "#f43f5e", "D": "#fb7185"}
-HEART = [  # placed at (7, 7) inside the card
+HEART = [  # placed at (7, 7) on that grid
     "..BBBB....BBBB..",
     ".BCCCCB..BCCCCB.",
     "BCCCCCCBBCCCCCCB",
@@ -343,7 +314,7 @@ HEART = [  # placed at (7, 7) inside the card
     "......BCCB......",
     ".......BB.......",
 ]
-# EKG trace pixels in card coordinates: flat line, sharp QRS spike, flat line.
+# EKG trace pixels on the same grid, one beat that repeats every 24: flat line, sharp QRS spike, flat line.
 EKG_TRACE = (
     [(x, 12) for x in range(4, 12)]
     + [(12, 11), (12, 10), (13, 9), (13, 8), (14, 9), (14, 10), (14, 11), (14, 12),
@@ -351,122 +322,33 @@ EKG_TRACE = (
     + [(x, 12) for x in range(17, 28)]
 )
 
-GLYPH_PLUS_PALETTE = {"A": "#050811", "B": "#7ee787"}
-GLYPH_PLUS = ["AAAAA", "AABAA", "ABBBA", "AABAA", "AAAAA"]
-
 # ---------------------------------------------------------------------------
-# Inventory tech icons (7px tall). Each entry is either a hand-drawn sprite
-# ("sprite", rows, palette) or a lettered badge ("badge", letters, shape, bg, fg)
-# drawn with MINI_FONT. Badge shapes: "square" (corners cut) or "circle".
+# Goods in the Pinto street: a noodle bowl for food ordering, a bag for merchants.
 # ---------------------------------------------------------------------------
 
-MINI_FONT = {  # 3x5 letters for badges
-    "A": ["010", "101", "111", "101", "101"],
-    "C": ["111", "100", "100", "100", "111"],
-    "E": ["111", "100", "110", "100", "111"],
-    "G": ["111", "100", "101", "101", "111"],
-    "J": ["001", "001", "001", "101", "111"],
-    "M": ["101", "111", "101", "101", "101"],
-    "N": ["101", "111", "111", "101", "101"],
-    "O": ["111", "101", "101", "101", "111"],
-    "P": ["111", "101", "111", "100", "100"],
-    "Q": ["111", "101", "101", "111", "001"],
-    "R": ["110", "101", "110", "101", "101"],
-    "S": ["111", "100", "111", "001", "111"],
-    "T": ["111", "010", "010", "010", "010"],
-    "W": ["101", "101", "111", "111", "101"],
-    "Y": ["101", "101", "010", "010", "010"],
-    "3": ["111", "001", "111", "001", "111"],
-    "5": ["111", "100", "111", "001", "111"],
-    "+": ["000", "010", "111", "010", "000"],
-    "#": ["101", "111", "101", "111", "101"],
-}
+BOWL_PALETTE = {"A": "#f0f6fc", "B": "#fcd34d", "C": "#f43f5e", "D": "#a9bbd8", "S": "#93c5fd"}
+BOWL = [
+    "....S.....S....",
+    ".....S...S.....",
+    "....S.....S....",
+    "...............",
+    "..BBBCBBBBCBB..",
+    "AAAAAAAAAAAAAAA",
+    ".CCCCCCCCCCCCC.",
+    ".AAAAAAAAAAAAD.",
+    "..AAAAAAAAADD..",
+    "....DDDDDDD....",
+]
 
-_W = "#f0f6fc"
-_K = "#050811"
-_RIBBON = [".....AA", "A...AAA", "AA.AA.A", ".AAA..A", "AA.AA.A", "A...AAA", ".....AA"]
-_CIRCLE_DOT = ["..AAA..", ".AAAAA.", "AAAWAAA", "AAWWWAA", "AAAWAAA", ".AAAAA.", "..AAA.."]
-
-TECH_ICONS = {
-    # Languages
-    "DART": ("sprite", ["...A...", "..ABA..", ".ABBBA.", "ABBBBBA", ".ABBBA.", "..ABA..", "...A..."],
-             {"A": "#0175c2", "B": "#13b9fd"}),
-    "TYPESCRIPT": ("badge", "TS", "square", "#3178c6", _W),
-    "JAVASCRIPT": ("badge", "JS", "square", "#f7df1e", _K),
-    "GO": ("badge", "GO", "square", "#00add8", _W),
-    "JAVA": ("sprite", ["..A.A..", ".A.A...", "BBBBB..", "BCCCBBB", "BCCCB.B", "BCCCBBB", ".BBB..."],
-             {"A": "#f89820", "B": "#5382a1", "C": _W}),
-    "KOTLIN": ("sprite", ["CCCCCCC", "CCCCCC.", "BBBBB..", "BBBB...", "BBBBB..", "AAAAAA.", "AAAAAAA"],
-               {"A": "#7f52ff", "B": "#c711e1", "C": "#e44857"}),
-    "PYTHON": ("sprite", ["..BBB..", "..B.B..", "BBBBBY.", "BBB.YYY", ".BYYYYY", "..Y.Y..", "..YYY.."],
-               {"B": "#3776ab", "Y": "#ffd43b"}),
-    "C++": ("badge", "C+", "square", "#00599c", _W),
-    "C": ("badge", "C", "square", "#3949ab", _W),
-    "C#": ("badge", "C#", "square", "#68217a", _W),
-    "RUBY": ("sprite", [".......", ".AAAAA.", "ABBABBA", "AAAAAAA", ".ABBBA.", "..ABA..", "...A..."],
-             {"A": "#9b111e", "B": "#e0115f"}),
-    "BASH": ("sprite", ["AAAAAAA", "AGAAAAA", "AAGAAAA", "AAAGAAA", "AAGAAAA", "AGAGGGA", "AAAAAAA"],
-             {"A": "#3b4252", "G": "#7ee787"}),
-    # Frontend & cross-platform
-    "FLUTTER": ("sprite", ["....LL.", "...LL..", "..LL...", ".LL.LL.", "..LLL..", "...DD..", "....D.."],
-                {"L": "#47c5fb", "D": "#0569a6"}),
-    "REACT": ("sprite", ["A.....A", ".A.A.A.", "..AAA..", "AAABAAA", "..AAA..", ".A.A.A.", "A.....A"],
-              {"A": "#61dafb", "B": _W}),
-    "VUE": ("sprite", ["GGDDDGG", ".GGDGG.", ".GGDGG.", "..GGG..", "..GGG..", "...G...", "......."],
-            {"G": "#41b883", "D": "#35495e"}),
-    "TAURI": ("badge", "T", "circle", "#ffc131", _K),
-    "WORDPRESS": ("badge", "W", "circle", "#21759b", _W),
-    "HTML": ("badge", "5", "square", "#e34f26", _W),
-    "CSS": ("badge", "3", "square", "#1572b6", _W),
-    # Backend, cloud & DB
-    "NODE.JS": ("badge", "N", "circle", "#3c873a", _W),
-    "SPRING": ("sprite", ["...AA..", "..ABBA.", ".ABCBA.", "ABBBBBA", "..ABAA.", ".ABAA..", ".AA...."],
-               {"A": "#2f6b1f", "B": "#6db33f", "C": _W}),
-    "FIREBASE": ("sprite", ["...Y...", "..YY...", "..YOY..", ".YOOY..", ".YOOOY.", "YOORROY", ".OOOOO."],
-                 {"Y": "#ffca28", "O": "#ffa000", "R": "#f57c00"}),
-    "DOCKER": ("sprite", [".......", "..C....", "CCCC...", "BBBBBBB", "BBBBBB.", ".BBBB..", "......."],
-               {"C": "#9fd3ff", "B": "#2496ed"}),
-    "CLOUDFLARE": ("sprite", [".......", "...OO..", "..OOOO.", ".OOOOOO", "OOOOOOO", "YYYYYY.", "......."],
-                   {"O": "#f38020", "Y": "#faae40"}),
-    "AZURE": ("badge", "A", "square", "#0078d4", _W),
-    "POSTGRESQL": ("badge", "PG", "square", "#336791", _W),
-    "SUPABASE": ("sprite", ["....G..", "...GG..", "..GGG..", ".GGGGG.", "..GGG..", "..GG...", "..G...."],
-                 {"G": "#3ecf8e"}),
-    "MYSQL": ("badge", "MY", "square", "#00758f", "#f29111"),
-    "SQLITE": ("badge", "SQ", "square", "#0f80cc", _W),
-    # Tools, engines & creative
-    "GIT": ("sprite", ["...A...", "..AAA..", ".AWAAA.", "AAAWAAA", ".AAWWA.", "..AAA..", "...A..."],
-            {"A": "#f05032", "W": _W}),
-    "GITHUB": ("sprite", ["..WWW..", ".WKWKW.", "WWKKKWW", "WKKKKKW", "WWKKKWW", ".WK.KW.", "..WWW.."],
-               {"W": _W, "K": _K}),
-    "GITLAB": ("sprite", [".......", "R.....R", "RO...OR", "ROOOOOR", ".ROYOR.", "..RYR..", "...R..."],
-               {"R": "#e24329", "O": "#fc6d26", "Y": "#fca326"}),
-    "BITBUCKET": ("sprite", [".......", "BBBBBBB", ".BBBBB.", ".BBWBB.", "..BBB..", "..BBB..", "......."],
-                  {"B": "#2684ff", "W": _W}),
-    "VS CODE": ("sprite", _RIBBON, {"A": "#007acc"}),
-    "VISUAL STUDIO": ("sprite", _RIBBON, {"A": "#865fc5"}),
-    "ANDROID STUDIO": ("sprite", [".......", ".G...G.", "..GGG..", ".GGGGG.", ".GKGKG.", ".GGGGG.", "......."],
-                       {"G": "#3ddc84", "K": _K}),
-    "ECLIPSE": ("sprite", ["..PPP..", ".PPPPPO", "PWWWWPO", "PPPPPPO", "PWWWWPO", ".PPPPPO", "..PPP.."],
-                {"P": "#4b3f8f", "W": _W, "O": "#f7941e"}),
-    "POSTMAN": ("sprite", _CIRCLE_DOT, {"A": "#ff6c37", "W": _W}),
-    "SWAGGER": ("sprite", ["..GGG..", ".KGGGK.", "GKGGGKG", "KGGKGGK", "GKGGGKG", ".KGGGK.", "..GGG.."],
-                {"G": "#85ea2d", "K": "#173647"}),
-    "CMAKE": ("sprite", ["...B...", "..BBR..", "..BBR..", ".BBGRR.", ".BGGGR.", "GGGGGGR", "......."],
-              {"B": "#1f6feb", "R": "#e4002b", "G": "#4caf50"}),
-    "UBUNTU": ("sprite", ["..OOO..", ".OWWWO.", "OWOOOWO", "OWOOOWO", "OWOOOWO", ".OWWWO.", "..OOO.."],
-               {"O": "#e95420", "W": _W}),
-    "WINDOWS": ("sprite", ["BBB.BBB", "BBB.BBB", "BBB.BBB", ".......", "BBB.BBB", "BBB.BBB", "BBB.BBB"],
-                {"B": "#00a4ef"}),
-    "UNITY": ("sprite", ["...W...", ".WWWWW.", "LLWWWDD", "LLLLDDD", "LLLLDDD", ".LLLDD.", "...LD.."],
-              {"W": _W, "L": "#a9bbd8", "D": "#63779c"}),
-    "GODOT": ("sprite", [".B...B.", ".BBBBB.", "BWWBWWB", "BWKBKWB", "BBBBBBB", "BBWBWBB", ".BBBBB."],
-              {"B": "#478cbf", "W": _W, "K": _K}),
-    "ROBLOX STUDIO": ("sprite", ["...B...", "..BBB..", ".BBBBB.", "BBB.BBB", ".BBBBB.", "..BBB..", "...B..."],
-                      {"B": "#00a2ff"}),
-    "FIGMA": ("sprite", ["..RROO.", "..RROO.", "..PPBB.", "..PPBB.", "..GG...", "..GG...", "......."],
-              {"R": "#f24e1e", "O": "#ff7262", "P": "#a259ff", "B": "#1abcfe", "G": "#0acf83"}),
-    "PHOTOSHOP": ("badge", "PS", "square", "#001e36", "#31a8ff"),
-    "PREMIERE PRO": ("badge", "PR", "square", "#00005b", "#9999ff"),
-    "AFTER EFFECTS": ("badge", "AE", "square", "#00005b", "#9999ff"),
-}
+BAG_PALETTE = {"A": "#f0f6fc", "B": "#2ecc71", "C": "#54817e"}
+BAG = [
+    "...AAAA...",
+    "..A....A..",
+    "..A....A..",
+    "BBBBBBBBBC",
+    "BBBBBBBBBC",
+    "BBBAAAABBC",
+    "BBBBBBBBBC",
+    "BBBBBBBBBC",
+    "BBBBBBBBBC",
+]
